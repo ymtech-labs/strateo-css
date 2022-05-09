@@ -1,0 +1,61 @@
+%backgroudSetting {
+  padding: $paddingButton; // Padding par defaut pour les background et le button
+}
+
+@each $themeColor in $colorThemes {
+  //On inclue la mixin qui permet de gérer les 2 thèmes
+  @include themifyOutsideClass($themes) {
+    $color: themed($themeColor);
+    $colorMedium: themed($themeColor + "-medium");
+    $txtColorBackground: themed("buttonTxtColorDefault");
+    @if $themeColor == "cwhite" {
+      $txtColorBackground: themed("primary");
+    } @else {
+      $txtColorBackground: themed("buttonTxtColorDefault");
+    }
+
+    .background-#{$themeColor} {
+      background: $color;
+      color: $txtColorBackground;
+
+      .contact-icon-svg {
+        fill: $txtColorBackground;
+      }
+      &-light {
+        $colorLight: themed($themeColor + "-light");
+
+        background: $colorLight;
+        color: $color;
+        &.button:focus,
+        &.button:active {
+          background: $color !important;
+          color: $txtColorBackground;
+        }
+      }
+      &-medium {
+        background: $colorMedium;
+        color: $txtColorBackground;
+      }
+      &-dark {
+        $colorDark: themed($themeColor + "-dark");
+
+        background: $colorDark;
+        color: $txtColorBackground;
+      }
+    } //Fin des class Background
+
+    .text-color-#{$themeColor} {
+      color: $color !important;
+      $colorLight: themed($themeColor + "-light");
+      &-light {
+        color: $colorLight;
+      }
+      &-medium {
+        color: $colorMedium;
+      }
+      &.icon-svg {
+        fill: $colorLight;
+      }
+    }
+  } //Fin Include themifyInsideClass Mixin
+} //Each qui créer les class des themes

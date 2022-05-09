@@ -1,0 +1,114 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 14 sept. 2017, 10:23:56
+    Author     : Younes
+*/
+
+.modal-no-script {
+    opacity: 0;
+    visibility: hidden;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    text-align: left;
+    //background: rgba(0,0,0, .5);
+    transition: opacity 0.25s ease;
+    z-index: 10000;
+    overflow: auto;
+    .content-YM {
+        box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.18), 0 4px 15px 0 rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .general-content-YM {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        -webkit-transform: translateY(-50%);
+        transform: translateY(-50%);
+        margin: 0 auto;
+        max-width: 1150px;
+        transition: top .25s ease;
+        overflow: auto;
+        z-index: 30; //doit être supperieur
+    }
+
+    .modal-bg-YM {
+        position: fixed;       
+        margin: 0;top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        cursor: pointer;
+        background: rgba(#333, 0.7);
+        z-index: 20;
+    }
+}
+
+.modal-state {
+    display: none;
+}
+
+.modal-state:checked + .modal-no-script {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-state:checked + .modal-no-script .modal__inner {
+    //top:0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.modal__close {
+    width: 1.1em;
+    height: 1.1em;
+    cursor: pointer;
+    position: relative;
+    margin: 0;
+}
+
+.modal__close:after,
+.modal__close:before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 1.5em;
+    background: #333;
+    display: block;
+    transform: rotate(45deg);
+    left: 50%;
+    margin: -3px 0 0 -1px;
+    top: 0;
+}
+
+.modal__close:before {
+    transform: rotate(-45deg);
+}
+
+//Modal ajax
+.modal {
+    text-align: center; //aligne le modal au centre de la page
+    .general-content-YM {
+        display:inline-block; //utiliser à la place du flex pour une meilleur compatibilité inter navgateur (IE par exemple...)
+        max-width: 1150px; 
+        min-width: 800px;
+        margin: 0 auto;
+        padding:20px;
+        text-align:left; //On remet le text à gauche par defaut
+    }
+}
+
+@media screen and (max-width: 991px) {
+  .modal {
+    .general-content-YM {
+        min-width: inherit;
+    }
+  }
+}

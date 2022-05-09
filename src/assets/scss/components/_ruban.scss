@@ -1,0 +1,81 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 20 avr. 2017, 15:43:22
+    Author     : Younes
+*/
+/*BANDEAU*/
+.bandeau {
+  margin: 5px 0;
+  padding: 6px 16px !important;
+}
+
+/* RUBAN PROMO*/
+
+.ruban {
+  font-size: 11px;
+  font-weight: bold;
+  width: 200px;
+  padding: 5px;
+  position: absolute;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffffff;
+  opacity: 0.9;
+  z-index: 10;
+}
+
+/* Positions */
+
+.ruban-top {
+  top: 19px;
+}
+.ruban-bottom {
+  bottom: 19px;
+}
+.ruban-left {
+  left: -68px;
+}
+.ruban-right {
+  right: -68px;
+}
+.ruban-center {
+  bottom: 0px;
+  left: 50%; /* allow the width to be calculated dynamically */
+  width: auto; /* then move the element back again using a transform */
+  transform: translateX(-50%);
+}
+.ruban-bottom-triangle {
+  bottom: 18px;
+}
+.ruban-left-triangle {
+  left: -65px;
+}
+
+/* Rotations */
+
+.ruban-top.ruban-left,
+.ruban-bottom.ruban-right {
+  transform: rotate(-45deg);
+  -ms-transform: rotate(-45deg); /* IE 9 */
+  -webkit-transform: rotate(-45deg); /* Chrome, Safari, Opera */
+}
+
+.ruban-top.ruban-right,
+.ruban-bottom.ruban-left,
+.ruban-bottom-triangle.ruban-left-triangle {
+  transform: rotate(45deg);
+  -ms-transform: rotate(45deg); /* IE 9 */
+  -webkit-transform: rotate(45deg); /* Chrome, Safari, Opera */
+}
+/* Colors */
+.ruban-color { 
+  @include themifyInsideClass($themes) {
+      background-color: themed('secondary');
+  }
+}
+
+/* FIN RUBAN PROMO*/

@@ -1,0 +1,75 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 21 mai 2019, 10:59:31
+    Author     : Younes
+*/
+
+//Mixin utlisés pour le body du site
+@mixin themifyBody($themes: $themes) {
+  @each $theme, $map in $themes {
+    body.theme-#{"" + $theme} {
+      $theme-map: () !global;
+      @each $key, $submap in $map {
+        $value: map-get(map-get($themes, $theme), "#{$key}");
+        $theme-map: map-merge(
+          $theme-map,
+          (
+            $key: $value,
+          )
+        ) !global;
+      }
+      @content;
+      $theme-map: null !global;
+    }
+  }
+}
+
+//Pour définir les variables des themes spécifiques dans un class précise
+@mixin themifyInsideClass($themes: $themes) {
+  @each $theme, $map in $themes {
+    .theme-#{"" + $theme} & {
+      $theme-map: () !global;
+      @each $key, $submap in $map {
+        $value: map-get(map-get($themes, $theme), "#{$key}");
+        $theme-map: map-merge(
+          $theme-map,
+          (
+            $key: $value,
+          )
+        ) !global;
+      }
+
+      @content;
+      $theme-map: null !global;
+    }
+  }
+}
+
+//Pour définir  des classes dans la mixin permet de gérer SpecificClass
+@mixin themifyOutsideClass($themes: $themes) {
+  @each $theme, $map in $themes {
+    .theme-#{"" + $theme} {
+      $theme-map: () !global;
+      @each $key, $submap in $map {
+        $value: map-get(map-get($themes, $theme), "#{$key}");
+        $theme-map: map-merge(
+          $theme-map,
+          (
+            $key: $value,
+          )
+        ) !global;
+      }
+
+      @content;
+      $theme-map: null !global;
+    }
+  }
+}
+
+@function themed($key) {
+  @return map-get($theme-map, $key);
+}

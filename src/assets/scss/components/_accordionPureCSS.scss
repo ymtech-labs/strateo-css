@@ -1,0 +1,223 @@
+@use "sass:math";
+/* Accordion styles */
+.accordions {
+    overflow: hidden;
+}
+
+.accordion {
+    width: 100%;
+    //overflow: hidden; faire buguer les fleches sliders des produits smiliares
+    margin-bottom: $spaceElements;
+    &-title {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0;
+        transition: all 0.35s, border 0s;
+    }
+
+    .button-accordion {
+        //Mis en dehors de accordion-title pour permettre supprimer la class accordion title pour les accordion du menu
+        //cursor: pointer;
+        width: 100%;
+        justify-content: flex-start;
+        background: transparent;
+        text-transform: inherit;
+        $radioButtonSize: 19px;
+        .radioButton {
+            display: block;
+            position: relative;
+            width: $radioButtonSize;
+            height: $radioButtonSize;
+            border-radius: $radioButtonSize;
+            border: 2px solid $black;
+            margin-right: $spaceInElements;
+
+            &:after {
+                content: "";
+                display: block;
+                margin: auto;
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: math.div($radioButtonSize, 2);
+                height: math.div($radioButtonSize, 2);
+                border-radius: math.div($radioButtonSize, 2);
+                transition: all 0.35s ease-in-out;
+            }
+        }
+        .title-accordion {
+            flex: 1;
+            text-align: left;
+            text-transform: initial;
+            font-weight: normal;
+            margin-right: $spaceElements;
+        }
+        &:hover {
+            :not(.radioButton) {
+                opacity: 0.7;
+            }
+            .radioButton {
+                &:after {
+                    @include themifyInsideClass($themes) {
+                        background: themed("secondary");
+                    }
+                }
+            }
+        }
+        /* btn fermeture */
+        &:not(.input)::after {
+            content: "\f067";
+            font-family: "Font Awesome 5 Free";
+            font-size: 1em;
+            text-align: center;
+            transition: all 0.35s;
+        }
+        .ico-accordion {
+            max-height: 15px;
+            display: inline-block;
+        }
+    }
+
+    &-content {
+        &-default,
+        &-simple,
+        &-input {
+            max-height: 0;
+            transition: height 0.35s;
+            display: none;
+            padding: 0;
+            padding-top: 10px;
+        }
+    }
+    img {
+        display: inline-block;
+    }
+}
+
+@mixin accordion-close($typeEcran) {
+    // couleur par défaut lorsque l'accordion est fermer
+    $notClass: ":not(.openAccordion)";
+    @if ($typeEcran == "Desktop") {
+        $notClass: ":not(.openAccordion):not(.openDesktop)";
+    }
+    @include themifyOutsideClass($themes) {
+        .accordion {
+            .accordion-title#{$notClass} {
+                border-color: themed("primary");
+                .button-accordion {
+                    .title-accordion {
+                        color: themed(
+                            "primary"
+                        ); // Quand l'accordion est fermer il prend la couleur par défaut du site (gris ou noir)
+                    }
+                }
+            }
+        }
+    }
+}
+
+.accordion-title-input {
+    padding: 0;
+    .title-accordion {
+        margin: 0 !important;
+    }
+}
+//Code pour les accordions en version ouverte stocker dans des mixins pour eviter la répétition de code
+@mixin accordion-opening {
+    &.accordion-title {
+        transition: all 0.35s, border 0s;
+        &-default,
+        &-input {
+            padding: 0;
+            margin-bottom: 0; //Au cas ou le type de balise soit un title (h1,h2...)
+            @include themifyInsideClass($themes) {
+                border: 1px solid;
+                border-bottom: 0;
+            }
+            .button-accordion {
+                padding: $spaceEnterElements;
+                .title-accordion {
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+
+    .button-accordion {
+        //Mis en dehors de accordion-title pour permettre supprimer la class accordion title pour les accordion du menu
+        transition: all 0.35s, border 0s;
+        .radioButton {
+            @include themifyInsideClass($themes) {
+                border: 2px solid themed("secondary");
+            }
+            &:after {
+                @include themifyInsideClass($themes) {
+                    background: themed("secondary");
+                }
+            }
+        }
+        &::after {
+            transform: rotate(45deg);
+        }
+    }
+
+    ~ .accordion-content {
+        &-default,
+        &-simple,
+        &-input {
+            transition: all 0.35s, border 0s;
+            max-height: 100%;
+            //Ne pas mettre de overflow ni hidden ni auto ni overlay //probleme d'affichage lorsque des contenus sont au survol par exemple ou créer de scroll non voulue
+            width: 100%; //Pour utiliser le inline-block
+            display: inline-block; //inline-block permet d'eviter d'avoir un espacement quand la div fils contient un margin top
+            border-top: 0;
+        }
+        &-default,
+        &-input {
+            padding: $spaceElements;
+            padding-top: 0;
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    //CSS pour les accordions fermer sur mobile
+    @include accordion-close("");
+}
+
+//accordion ouverture
+.openAccordion {
+    @include accordion-opening;
+}
+
+@media (min-width: 992px) {
+    //accordion ouverture seulement en desktop
+    //accordion fermer par default
+    @include accordion-close("Desktop");
+
+    .openDesktop:not(.openAccordion) {
+        @include accordion-opening;
+    }
+
+    //CSS Spécifique pour les accordions simple en openDesktop
+    //Desactivation du button pour les arbo vertical en desktop
+    .openDesktop:not(.openAccordion) {
+        .disable-button-desktop.button-accordion {
+            cursor: default;
+            //padding: $spaceInElements; Si sur une ligne les titres non pas assez d'espace
+            .title-accordion {
+                text-align: center;
+                font-weight: inherit;
+                margin: 0;
+            }
+            &:after {
+                content: "";
+            }
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+}

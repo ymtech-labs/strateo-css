@@ -1,0 +1,53 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 6 nov. 2018, 10:27:00
+    Author     : Younes
+*/
+
+@use "sass:list";
+
+@mixin grid-layout {
+  display: grid;
+}
+
+// $columns values should be delimited by a space
+@mixin grid-template-columns($columns...) {
+  grid-template-columns: $columns;
+}
+
+// $rows values should be delimited by a space
+@mixin grid-template-rows($rows...) {
+  grid-template-rows: $rows;
+}
+
+// Can be used in combination with above grid-template-X mixins.
+// These result in the same output:
+// @include grid-template-columns(10px grid-repeat(4, 20px) 30px);
+// @include grid-template-columns(10px 20px 20px 20px 20px 30px);
+@function grid-repeat($repeat, $stuff: 1fr) {
+  $list: ();
+  @for $i from 1 through $repeat {
+    $list: append($list, $stuff, space);
+  }
+  @return $list;
+}
+
+@mixin grid-column($col-start, $col-end) {
+  grid-column: list.slash($col-start, $col-end);
+}
+
+@mixin grid-row($row-start, $row-end) {
+  grid-row: list.slash($row-start, $row-end);
+}
+
+@mixin grid-align-self($value) {
+  align-self: $value;
+}
+
+@mixin grid-justify-self($value) {
+  justify-self: $value;
+}

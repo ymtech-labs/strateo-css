@@ -1,0 +1,175 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 27 nov. 2018, 11:58:36
+    Author     : Younes
+*/
+
+.grid-ie {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    & > div:not(:last-child) {
+        margin-right: $spaceElements;
+    }
+    .layout-element {
+        flex: 235px; //minimum pour que le arbo vertical wrap
+        margin: 10px !important;
+        .header-element {
+            flex-basis: auto; //Ajout Flex Basis auto car new version flex propriété min-width/height = auto mais sir IE11 min-width/height = 0%; donc on l'initialise à le flex-basis en auto
+        }
+    }
+}
+.grid-ie-vertical {
+    display: flex !important;
+    justify-content: space-around;
+    & > div:not(:last-child) {
+        margin-right: $spaceElements;
+    }
+    .container-grid-arbo {
+        width: 85%;
+    }
+    .layout-element {
+        .header-element {
+            flex-basis: auto; //Ajout Flex Basis auto car new version flex propriété min-width/height = auto mais sir IE11 min-width/height = 0%; donc on l'initialise à le flex-basis en auto
+        }
+    }
+}
+
+$numberColonnes: 6;
+@for $i from 1 through $numberColonnes {
+    .grid-#{$i}-columns {
+        margin: 0;
+        .vertical-layout {
+            margin-right: 0;
+            &.border-center {
+                border-right: 0;
+            }
+        }
+        margin-bottom: $spaceElements;
+    }
+    .vertical-layout.border-bottom:last-child {
+        border-bottom: inherit;
+        padding-bottom: inherit;
+    }
+}
+
+@media (max-width: 767px) {
+    @for $i from 1 through $numberColonnes {
+        .grid-#{$i}-columns {
+            @include grid-template-columns(grid-repeat(1, 1fr));
+            .layout-element:not(.vertical-layout) {
+                &.border-center {
+                    border-right: inherit;
+                }
+                &.border-bottom {
+                    &:nth-last-child(-n + 1) {
+                        border-bottom: inherit;
+                        padding-bottom: inherit;
+                    }
+                }
+            }
+            .vertical-layout {
+                &.border-center {
+                    border-right: inherit;
+                }
+            }
+        }
+    }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+    @for $i from 1 through $numberColonnes {
+        .grid-#{$i}-columns {
+            @if ($i >= 2) {
+                $i: 1;
+                /*
+                Suppression du Else qui mettait 2 éléments par colonnes:
+                Pour les ecran entre 768px et 991px, on met tous les arbo avec un éléments par colonne
+                Pour gérer le cas ou l'on attribut un grid$x-columns à un groupe d'arbo vertical
+                Cela evite d'avoir 2 arbo sur la meme ligne et une en dessus pour une arbo 3 colonnes par exemple                
+                */
+            }
+            @include grid-template-columns(grid-repeat($i, 1fr));
+            .layout-element:not(.vertical-layout) {
+                &.border-center {
+                    &:nth-child(2n),
+                    &:last-child {
+                        border-right: inherit;
+                    }
+                }
+                &.border-bottom {
+                    &:nth-child(#{$i}n) {
+                        margin-right: 0;
+                    }
+                    &:nth-last-child(-n + 1) {
+                        border-bottom: inherit;
+                        padding-bottom: inherit;
+                    }
+                }
+            }
+            .vertical-layout {
+                &.border-center {
+                    border-right: inherit;
+                }
+            }
+        }
+    }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+    @for $i from 1 through $numberColonnes {
+        .grid-#{$i}-columns {
+            @if ($i > 2) {
+                $i: 3;
+            }
+            @include grid-template-columns(grid-repeat($i, 1fr));
+            .layout-element:not(.vertical-layout) {
+                &.border-center {
+                    &:nth-child(#{$i}n) {
+                        border-right: inherit;
+                    }
+                }
+                &.border-bottom {
+                    &:nth-child(#{$i}n) {
+                        margin-right: 0;
+                    }
+                    &:nth-child(#{$i}n + 1):nth-last-child(-n + #{$i}),
+                    &:nth-child(#{$i}n + 1):nth-last-child(-n + #{$i})
+                        ~ .border-bottom {
+                        border-bottom: inherit;
+                        padding-bottom: inherit;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 1200px) {
+    @for $i from 1 through $numberColonnes {
+        .grid-#{$i}-columns {
+            @include grid-template-columns(grid-repeat($i, 1fr));
+
+            .layout-element:not(.vertical-layout) {
+                &.border-center {
+                    &:nth-child(#{$i}n) {
+                        border-right: inherit;
+                    }
+                }
+                &.border-bottom {
+                    &:nth-child(#{$i}n) {
+                        margin-right: 0;
+                    }
+                    &:nth-child(#{$i}n + 1):nth-last-child(-n + #{$i}),
+                    &:nth-child(#{$i}n + 1):nth-last-child(-n + #{$i})
+                        ~ .border-bottom {
+                        border-bottom: inherit;
+                        padding-bottom: inherit;
+                    }
+                }
+            }
+        }
+    }
+}

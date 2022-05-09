@@ -1,0 +1,22 @@
+@each $themeColor in $colorThemes {
+  //On inclue la mixin qui permet de gérer les 2 thèmes
+  @include themifyOutsideClass($themes) {
+    $color: themed($themeColor);
+    $box-shadow: 0px 0px 15px -2px;
+    .box-shadow-#{$themeColor} {
+      @include box-shadow($box-shadow rgba($color, 0.8) !important);
+      &-light {
+        $colorLight: themed($themeColor + "-light");
+        @include box-shadow($box-shadow($colorLight) !important);
+      }
+      &-medium {
+        $colorMedium: themed($themeColor + "-medium");
+        @include box-shadow($box-shadow($colorMedium) !important);
+      }
+      &-dark {
+        $colorDark: themed($themeColor + "-dark");
+        @include box-shadow($box-shadow($colorDark) !important);
+      }
+    } //Fin des class box-shadow
+  } //Fin Include themifyInsideClass Mixin
+} //Each qui créer les class des themes

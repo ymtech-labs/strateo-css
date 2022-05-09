@@ -1,0 +1,35 @@
+$colorPrimary: $black;
+$colorSecondary: $gold;
+
+/*colorForThemes*/
+$colorThemes: primary, secondary, cgreen, cwhite, corange, cred, cblue;
+
+$themes: (
+  gold: (
+    primary: $colorPrimary,
+    primary-light: mix(white, $colorPrimary, 87%),
+    primary-medium: mix(white, $colorPrimary, 30%),
+    primary-dark: mix(black, $colorPrimary, 20%),
+    secondary: $colorSecondary,
+    secondary-light: mix(white, $colorSecondary, 80%),
+    secondary-medium: mix(white, $colorSecondary, 30%),
+    secondary-dark: mix(black, $colorSecondary, 20%),
+    cwhite: #ffffff,
+    cgreen: $green,
+    cgreen-light: mix(white, $green, 80%),
+    corange: $orange,
+    corange-light: mix(white, $orange, 80%),
+    cred: $red,
+    cred-light: mix(white, $red, 80%),
+    cblue: $blue,
+    cblue-light: mix(white, $blue, 80%),
+    backgroundColor: #fff,
+    txtColor: $colorPrimary,
+    secondaryTextColor: $colorPrimary,
+    fontFamily: "Roboto",
+    letterSpacing: -0.055em,
+    buttonTxtColorDefault: #fff,
+    buttonTextTransform: "",
+    buttonTextHoverColor: "",
+  ),
+);

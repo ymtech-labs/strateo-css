@@ -1,0 +1,72 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 8 févr. 2018, 14:09:57
+    Author     : Younes
+*/
+#menuFixed {
+    position:fixed;height: 165px;
+    width: 50px;
+    top: 45%;
+    right: 0;
+    z-index: 10;
+}
+.highlighted-button {
+    position: absolute;
+    top: 0;
+    right:-130px;
+    @include transition(all 1s ease);  
+    @include flexbox;
+    color:white;
+    outline:0;
+    &:hover {
+        right:0 !important;
+        cursor:pointer;
+        color:white;        
+    }
+    &:focus {
+        color:white;
+    }
+    .picto {  
+        @include border-radius-specific(25px,0,0,25px);      
+        @include themifyInsideClass($themes) {
+            background-color: themed('primary');
+            color : themed('buttonTxtColorDefault');            
+        }    
+        border: 1px solid white; 
+        border-right: 0;   
+        height: 50px;
+        width: 50px;
+        position:relative;
+        i {
+            @extend %center-vertical-absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+        }
+        &:after {
+            content: "";
+            @include border-radius(50%);
+            border: 1px solid;
+            width: 40px;
+            height: 40px;
+            @extend %center-vertical-absolute;
+            left: 5px;
+        }
+    }
+    .titre-highlighted-button {  
+        width: 130px; 
+        @include themifyInsideClass($themes) {
+            background-color: themed('primary');
+            color : themed('buttonTxtColorDefault');     
+            border: 1px solid white;
+            border-left:0;  
+            .contact-icon-svg {
+                fill : themed('buttonTxtColorDefault');   
+            }     
+        }             
+    }
+}

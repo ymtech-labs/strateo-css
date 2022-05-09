@@ -1,0 +1,38 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 7 juil. 2017, 13:51:54
+    Author     : Younes
+*/
+
+.svg-container {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  min-height: 15px;
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.icon-svg {
+  // width: 100%;
+  //  display: inline;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  margin: auto;
+}
+
+.contact-icon-svg {
+  @include themifyInsideClass($themes) {
+    fill: themed("txtColor");
+  }
+  &:hover {
+    opacity: 0.8;
+  }
+}

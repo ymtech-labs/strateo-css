@@ -1,0 +1,163 @@
+$textMaps: (
+  XS: (
+    font-size: $defaultFontSize,
+    //14px
+    line-height: $defaultFontSize + 6,
+    //18px,
+  ),
+  S: (
+    font-size: $defaultFontSize + 2,
+    //16px
+    line-height: $defaultFontSize + 8,
+    //22px
+  ),
+  M: (
+    font-size: $defaultFontSize + 4,
+    //18px
+    line-height: $defaultFontSize + 10,
+    //24px
+  ),
+  L: (
+    font-size: $defaultFontSize + 8,
+    //22px
+    line-height: $defaultFontSize + 12,
+  ),
+  XL: (
+    font-size: $defaultFontSize + 12,
+    //26px
+    line-height: $defaultFontSize + 18,
+  ),
+  XXL: (
+    font-size: $defaultFontSize + 18,
+    //32px
+    line-height: $defaultFontSize + 24,
+    //38px
+  ),
+  align-center: (
+    text-align: center !important,
+  ),
+  transform-uppercase: (
+    text-transform: uppercase !important,
+  ),
+  overflow-ellipsis: (
+    white-space: nowrap,
+    overflow: hidden,
+    text-overflow: ellipsis,
+  ),
+  transform-capitalize: (
+    text-transform: capitalize !important,
+  ),
+);
+
+//Ces class ne peuvent pas être diminuer ex "pr" pour position relation car elle serait égale à pr (padding-right) par exemple
+$cssProperty: (
+  position: (
+    static: static !important,
+    relative: relative !important,
+    absolute: absolute !important,
+    fixed: fixed !important,
+    sticky: sticky !important,
+  ),
+  display: (
+    block: block !important,
+    inline: inline !important,
+    inline-block: inline-block !important,
+    flex: flex !important,
+    grid: grid !important,
+    inline-flex: inline-flex !important,
+    inherit: inherit !important,
+  ),
+  justify-content: (
+    center: center !important,
+    end: end !important,
+    flex-end: flex-end !important,
+    flex-start: flex-start !important,
+    space-around: space-around !important,
+    space-between: space-between !important,
+    space-evenly: space-evenly !important,
+  ),
+  flex-direction: (
+    row: row !important,
+    row-reverse: row-reverse !important,
+    column: column !important,
+    column-reverse: column-reverse !important,
+  ),
+  align-items: (
+    center: center !important,
+    end: end !important,
+    flex-end: flex-end !important,
+    flex-start: flex-start !important,
+  ),
+  flex-wrap: (
+    wrap: wrap,
+    wrap-reverse: wrap-reverse,
+    nowrap: nowrap,
+  ),
+  flex: (
+    1: 1,
+    2: 2,
+    3: 3,
+    4: 4,
+    5: 5,
+    6: 6,
+    7: 7,
+    8: 8,
+    9: 9,
+    10: 10,
+  ),
+  white-space: (
+    nowrap: nowrap !important,
+    inherit: inherit !important,
+    initial: initial !important,
+    normal: normal !important,
+    pre: pre !important,
+    pre-line: pre-line !important,
+    pre-wrap: pre-wrap !important,
+    unset: unset !important,
+  ),
+  border-width: (
+    0: 0px !important,
+    1: 1px !important,
+    2: 2px !important,
+  ),
+  border-radius: (
+    0: 0px,
+    2: 2px,
+    4: 4px,
+    6: 6px,
+    8: 8px,
+    10: 10px,
+    20: 20px,
+    30: 30px,
+    40: 40px,
+    50: 50%,
+  ),
+  font-weight: (
+    bold: bold !important,
+  ),
+);
+
+//mixin qui gère les maps
+@mixin getDataMaps($mapsName, $prefix: "-") {
+  @each $name, $size in $mapsName {
+    &#{$prefix}#{$name} {
+      @each $tone, $hex in $size {
+        #{$tone}: $hex;
+      } //Each text size
+    } //class with prefix
+  } //globalMap
+}
+
+//mixin qui gère les maps
+@mixin cssProperty($cssProperty, $prefix: "-") {
+  @each $property, $valueProperty in $cssProperty {
+    .#{$property} {
+      //Le nom de class est égale au nom de la propriété
+      @each $cssValue, $value in $valueProperty {
+        &#{$prefix}#{$cssValue} {
+          #{$property}: $value;
+        }
+      } //Each text size
+    } //class with prefix
+  } //globalMap
+}

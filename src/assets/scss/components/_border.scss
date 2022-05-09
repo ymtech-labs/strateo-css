@@ -1,0 +1,35 @@
+//Gestion des borders
+//Gestion des couleurs de bordures
+@each $border in $positionValue {
+  @each $themeColor in $colorThemes {
+    .border-#{$border}-#{$themeColor} {
+      @include themifyInsideClass($themes) {
+        //@extend .border-#{$border}; //ajouter les attribut des bordures classique
+        border-color: themed($themeColor) !important;
+        &-light {
+          // @extend .border-#{$border};
+          border-color: rgba(themed($themeColor), 0.2) !important;
+        }
+      }
+    }
+  }
+}
+
+//Gestion des bordures classiques
+@each $border in $positionValue {
+  [class*="border-#{$border}"] {
+    @if $border == "all" {
+      //Définit un bordure complète
+      border-style: solid;
+      border-width: 2px;
+      border-color: $lightGray;
+      padding: $paddingButton;
+    } @else {
+      border: 0; //On initialise tous les autres border à 0 pour être qu'aucun autre class ou directive du navigateur ne mette un border par defaut
+      border-style: solid;
+      border-#{$border}-width: 2px;
+      border-color: $lightGray;
+      padding-#{$border}: $spaceEnterElements;
+    }
+  }
+}

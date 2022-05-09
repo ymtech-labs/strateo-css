@@ -1,0 +1,39 @@
+//Class CSS qui doivent prendre la main sur les autres class à mettre à la fin ou avec !important dans les maps scss
+
+//class permettant d'ajouter un propriété css un élément ex: border-width-1 ou display-inline-block
+//Ces class ne peuvent pas être diminuer ex "pr" pour position relative car serait égale à pr (padding-right)
+@include cssProperty($cssProperty); //maps dans base/maps/globals maps
+
+//Gestion des margin et padding
+@each $propertiesMarges in margin, padding {
+  @each $property in $positionValue {
+    .#{$propertiesMarges}-#{$property} {
+      $propertyCSS: "";
+      @if $property == "all" {
+        $propertyCSS: #{$propertiesMarges};
+      } @else {
+        $propertyCSS: #{$propertiesMarges}-#{$property};
+      }
+      #{$propertyCSS}: $spaceEnterElements;
+      @each $spaces in 10, 20, 40 {
+        &-#{$spaces} {
+          #{$propertyCSS}: #{$spaces}px !important;
+        }
+      }
+    }
+  }
+}
+
+//Gestion de la suppression des bordures, padding, margin
+$listProperty: border, margin, padding;
+@each $whitouhtProperty in $listProperty {
+  @each $positionProperty in $positionValue {
+    .without-#{$whitouhtProperty}-#{$positionProperty} {
+      @if $positionProperty == "all" {
+        #{$whitouhtProperty}: 0 !important;
+      } @else {
+        #{$whitouhtProperty}-#{$positionProperty}: 0 !important;
+      }
+    }
+  }
+}

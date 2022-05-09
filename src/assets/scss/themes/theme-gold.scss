@@ -1,0 +1,22 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 21 mai 2019, 12:33:49
+    Author     : Younes
+*/
+
+//Import config des bases Variable / Mixins / Typography
+@import "../config";
+
+//Import Global Style
+@import "../globalStyle"; //voué a disparaitre
+
+// Import des variables pour le theme or
+@import "theme-gold-variables";
+
+//Import des fichiers scss
+
+@import "themeComponents";

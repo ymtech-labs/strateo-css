@@ -1,0 +1,171 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 20 mai 2019, 10:52:48
+    Author     : Younes
+*/
+//@import url('https://fonts.googleapis.com/css?family=Montserrat');
+//@import url('https://fonts.googleapis.com/css?family=Roboto');
+
+//FONT Integration
+@font-face {
+  font-family: "Montserrat";
+  font-display: auto;
+  font-style: normal;
+  font-weight: 500;
+  src: url("#{$locationFonts}montserrat/montserrat-regular.ttf");
+  src: url("#{$locationFonts}montserrat/montserrat-regular.woff2")
+      format("woff2"),
+    url("#{$locationFonts}montserrat/montserrat-regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-display: auto;
+  font-style: normal;
+  font-weight: 500;
+  src: url("#{$locationFonts}roboto/roboto-regular.ttf");
+  src: url("#{$locationFonts}roboto/roboto-regular.woff2") format("woff2"),
+    url("#{$locationFonts}roboto/roboto-regular.woff") format("woff");
+}
+
+//Configuration du Body HTML de chaque thème. Le body est définit dans la mixin
+@include themifyBody($themes) {
+  color: themed("txtColor");
+  font-family: themed("fontFamily"), sans-serif;
+  background-color: white;
+  font-size: $defaultFontSize;
+  letter-spacing: 0.02em;
+  line-height: 1.333em;
+}
+
+//Balisage HN
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-bottom: $spaceEnterElements;
+  line-height: 1;
+  @include themifyInsideClass($themes) {
+    letter-spacing: normal; // letter-spacing: themed("letterSpacing");
+    &::first-letter {
+      text-transform: capitalize;
+    }
+  }
+}
+label {
+  margin-bottom: $spaceEnterElements;
+}
+
+h1 {
+  font-size: 2em; //24px en fonction de 12px par defaut
+  @include themifyInsideClass($themes) {
+    color: themed("secondary");
+  }
+}
+ul {
+  list-style: disc;
+  margin: $spaceEnterElements $spaceElements;
+}
+
+//Default Style
+li {
+  // margin: $spaceInElements 0;
+  label {
+    margin: 0;
+  }
+}
+label {
+  display: inline-block;
+}
+
+//Link par défaut
+a,
+.obl {
+  //.obl classe correspondant au lien générer en javacscript (obsufication des liens : maillage interne, optimisation SEO)
+  text-decoration: none;
+  background: transparent; // pour les boutons avec classe obl
+  border: 0; //  pour les boutons avec classe obl
+  @include themifyInsideClass($themes) {
+    color: themed("txtColor");
+  }
+  &:hover,
+  &:focus,
+  &:active {
+    text-decoration: none;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.8;
+    border-radius: 2px;
+    transition: all 0.6s ease;
+  }
+}
+
+::placeholder {
+  /* Chrome, Firefox, Opera, Safari 10.1+ */
+  opacity: 0.75; /* Firefox */
+}
+
+:-ms-input-placeholder {
+  /* Internet Explorer 10-11 */
+  opacity: 0.75; /* Firefox */
+}
+
+::-ms-input-placeholder {
+  /* Microsoft Edge */
+  opacity: 0.75; /* Firefox */
+}
+
+/*Caractéristique Typographique*/
+/*classs color txt*/
+.text-white {
+  color: white !important;
+}
+
+.fake-line-through {
+  color: #000;
+  height: 1px;
+}
+
+//Gestion de la taille des textes
+.text {
+  @include getDataMaps($textMaps); //maps dans base/maps/globals maps
+}
+
+@media (max-width: 991px) {
+  .text-M {
+    font-size: $defaultFontSize + 2; //14px
+    line-height: $defaultFontSize + 6; //18px
+  }
+  .text-L {
+    font-size: $defaultFontSize + 4; //16px
+    line-height: $defaultFontSize + 8; //20px
+  }
+
+  .text-XL {
+    font-size: $defaultFontSize + 8; //20px
+    line-height: $defaultFontSize + 12; //24px
+  }
+
+  .text-XXL {
+    font-size: $defaultFontSize + 14; //26px
+    line-height: $defaultFontSize + 18; //30px
+  }
+}
+
+//gestion des icons
+.icon-left {
+  i {
+    margin-right: $spaceInElements;
+  }
+}
+.icon-right {
+  i {
+    margin-left: $spaceInElements;
+  }
+}
