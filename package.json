@@ -1,5 +1,5 @@
 {
-  "name": "feo-framework",
+  "name": "ym-css",
   "version": "0.1.0",
   "private": true,
   "description": "Personal Sass framework: ITCSS architecture, BEM components, design tokens and a small set of utilities.",
@@ -11,8 +11,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "sass src/scss/main.scss dist/feo.css --style=expanded --source-map && sass src/scss/main.scss dist/feo.min.css --style=compressed --no-source-map",
-    "dev": "sass --watch src/scss/main.scss dist/feo.css",
+    "build": "sass src/scss/main.scss dist/ym.css --style=expanded --source-map && sass src/scss/main.scss dist/ym.min.css --style=compressed --no-source-map",
+    "dev": "sass --watch src/scss/main.scss dist/ym.css",
     "lint": "pnpm run lint:styles && pnpm run format:check",
     "lint:styles": "stylelint \"src/**/*.scss\"",
     "lint:styles:fix": "stylelint \"src/**/*.scss\" --fix",
