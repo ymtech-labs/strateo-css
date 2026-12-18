@@ -151,15 +151,16 @@ Indicateur de focus cohérent, affiché uniquement pour la navigation au clavier
 ### utilities()
 
 Génère un jeu contrôlé de classes `.u-{name}-{key}` à partir d'une map explicite : seules les valeurs
-listées produisent une classe. Les déclarations sont en `!important` par défaut, car un utilitaire doit
-l'emporter sur le composant qu'il ajuste.
+listées produisent une classe. La cascade layer `utilities` l'emporte déjà sur les composants : le
+`!important` est donc optionnel, à réserver aux cas où un utilitaire doit aussi battre les styles du
+projet écrits hors layer.
 
-| Paramètre     | Type           | Défaut | Description                     |
-| ------------- | -------------- | ------ | ------------------------------- |
-| `$name`       | String         |        | Infixe de la classe, ex. `mt`   |
-| `$properties` | String \| List |        | Une ou plusieurs propriétés CSS |
-| `$values`     | Map            |        | Clé de classe => valeur         |
-| `$important`  | Bool           | `true` | Ajoute `!important`             |
+| Paramètre     | Type           | Défaut  | Description                     |
+| ------------- | -------------- | ------- | ------------------------------- |
+| `$name`       | String         |         | Infixe de la classe, ex. `mt`   |
+| `$properties` | String \| List |         | Une ou plusieurs propriétés CSS |
+| `$values`     | Map            |         | Clé de classe => valeur         |
+| `$important`  | Bool           | `false` | Ajoute `!important`             |
 
 ```scss
 @include utilities(
@@ -181,14 +182,14 @@ l'emporter sur le composant qu'il ajuste.
 
 ```css
 .u-mt-2 {
-  margin-block-start: var(--spacing-2) !important;
+  margin-block-start: var(--spacing-2);
 }
 .u-mt-4 {
-  margin-block-start: var(--spacing-4) !important;
+  margin-block-start: var(--spacing-4);
 }
 .u-px-4 {
-  padding-inline-start: var(--spacing-4) !important;
-  padding-inline-end: var(--spacing-4) !important;
+  padding-inline-start: var(--spacing-4);
+  padding-inline-end: var(--spacing-4);
 }
 ```
 

@@ -7,11 +7,13 @@ import { fileURLToPath } from 'node:url';
 import { compile } from 'sass';
 import { defineLoader } from 'vitepress';
 import { parseTokens, type Token } from './tokens';
+import { parseUtilities, type Utility } from './utilities';
 
 export interface StrateoData {
   /** Compiled framework, injected into the live examples. */
   readonly css: string;
   readonly tokens: readonly Token[];
+  readonly utilities: readonly Utility[];
 }
 
 declare const data: StrateoData;
@@ -23,7 +25,8 @@ export default defineLoader({
   watch: ['../../../src/scss/**/*.scss'],
   load(): StrateoData {
     const { css } = compile(ENTRY, { style: 'compressed' });
+    const expanded = compile(ENTRY, { style: 'expanded' }).css;
 
-    return { css, tokens: parseTokens(compile(ENTRY, { style: 'expanded' }).css) };
+    return { css, tokens: parseTokens(expanded), utilities: parseUtilities(expanded) };
   },
 });

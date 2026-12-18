@@ -42,27 +42,28 @@ fichier qui utilise `strateo/tools`.
 
 ### Variables disponibles
 
-| Variable                 | Type   | Défaut   | Rôle                                                            |
-| ------------------------ | ------ | -------- | --------------------------------------------------------------- |
-| `$colors`                | Map    |          | Rôles de couleur du thème clair (`primary`, `text`, `surface`…) |
-| `$colors-dark`           | Map    |          | Valeurs sombres des rôles qui changent                          |
-| `$spacing`               | Map    |          | Échelle d'espacement, base 4px (`4` = `1rem`)                   |
-| `$radii`                 | Map    |          | Rayons de bordure                                               |
-| `$shadows`               | Map    |          | Ombres                                                          |
-| `$font-families`         | Map    |          | Piles de polices `base`, `heading`, `mono`                      |
-| `$font-sizes`            | Map    |          | Échelle typographique, paires `(min, max)` en px                |
-| `$font-weights`          | Map    |          | Graisses                                                        |
-| `$line-heights`          | Map    |          | Interlignages                                                   |
-| `$containers`            | Map    |          | Largeurs maximales des conteneurs                               |
-| `$durations`             | Map    |          | Durées de transition                                            |
-| `$easings`               | Map    |          | Courbes d'accélération                                          |
-| `$z-indexes`             | Map    |          | Couches de z-index nommées                                      |
-| `$breakpoints`           | Map    |          | Breakpoints viewport, mobile-first                              |
-| `$container-breakpoints` | Map    |          | Breakpoints des container queries                               |
-| `$root-font-size`        | Number | `16px`   | Base de conversion de `rem()`                                   |
-| `$fluid-min-viewport`    | Number | `320px`  | Début de l'interpolation de `fluid()`                           |
-| `$fluid-max-viewport`    | Number | `1280px` | Fin de l'interpolation de `fluid()`                             |
-| `$enable-dark-theme`     | Bool   | `true`   | Émet les couleurs sombres avec `light-dark()`                   |
+| Variable                 | Type   | Défaut                | Rôle                                                            |
+| ------------------------ | ------ | --------------------- | --------------------------------------------------------------- |
+| `$colors`                | Map    |                       | Rôles de couleur du thème clair (`primary`, `text`, `surface`…) |
+| `$colors-dark`           | Map    |                       | Valeurs sombres des rôles qui changent                          |
+| `$spacing`               | Map    |                       | Échelle d'espacement, base 4px (`4` = `1rem`)                   |
+| `$utility-spacing-steps` | List   | `(0, 2, 4, 6, 8, 12)` | Paliers d'espacement des utilitaires `u-`                       |
+| `$radii`                 | Map    |                       | Rayons de bordure                                               |
+| `$shadows`               | Map    |                       | Ombres                                                          |
+| `$font-families`         | Map    |                       | Piles de polices `base`, `heading`, `mono`                      |
+| `$font-sizes`            | Map    |                       | Échelle typographique, paires `(min, max)` en px                |
+| `$font-weights`          | Map    |                       | Graisses                                                        |
+| `$line-heights`          | Map    |                       | Interlignages                                                   |
+| `$containers`            | Map    |                       | Largeurs maximales des conteneurs                               |
+| `$durations`             | Map    |                       | Durées de transition                                            |
+| `$easings`               | Map    |                       | Courbes d'accélération                                          |
+| `$z-indexes`             | Map    |                       | Couches de z-index nommées                                      |
+| `$breakpoints`           | Map    |                       | Breakpoints viewport, mobile-first                              |
+| `$container-breakpoints` | Map    |                       | Breakpoints des container queries                               |
+| `$root-font-size`        | Number | `16px`                | Base de conversion de `rem()`                                   |
+| `$fluid-min-viewport`    | Number | `320px`               | Début de l'interpolation de `fluid()`                           |
+| `$fluid-max-viewport`    | Number | `1280px`              | Fin de l'interpolation de `fluid()`                             |
+| `$enable-dark-theme`     | Bool   | `true`                | Émet les couleurs sombres avec `light-dark()`                   |
 
 Les valeurs par défaut de chaque map sont listées dans [Design tokens](../reference/tokens).
 
