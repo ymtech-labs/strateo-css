@@ -54,7 +54,15 @@
   }
 }
 
+// `color` is inherited as an already resolved value, so a themed subtree has
+// to set its own text and background colors again.
 @if s.$enable-dark-theme {
+  [data-theme="light"],
+  [data-theme="dark"] {
+    color: var(--color-text);
+    background-color: var(--color-background);
+  }
+
   [data-theme="light"] {
     color-scheme: light;
   }
