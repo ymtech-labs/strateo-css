@@ -61,17 +61,18 @@
 
 /// Generates a controlled set of utility classes: `.u-{name}-{key}`.
 /// Values come from an explicit map, so the generated set stays small and
-/// intentional. Declarations are `!important` by default because a utility
-/// must win over the component it adjusts.
+/// intentional. The `utilities` cascade layer already wins over components,
+/// so `!important` is opt-in: use it only when a utility must also beat the
+/// project's own unlayered styles.
 /// @param {String} $name - Class infix, e.g. `mt`.
 /// @param {String | List} $properties - One or several CSS properties.
 /// @param {Map} $values - Key => value.
-/// @param {Bool} $important [true]
+/// @param {Bool} $important [false]
 /// @example scss
 ///   @include utilities(mt, margin-block-start, (2: spacing(2), 4: spacing(4)));
-///   // .u-mt-2 { margin-block-start: var(--spacing-2) !important; }
-///   // .u-mt-4 { margin-block-start: var(--spacing-4) !important; }
-@mixin utilities($name, $properties, $values, $important: true) {
+///   // .u-mt-2 { margin-block-start: var(--spacing-2); }
+///   // .u-mt-4 { margin-block-start: var(--spacing-4); }
+@mixin utilities($name, $properties, $values, $important: false) {
   @if meta.type-of($values) != "map" {
     @error "utilities() expects a map of values, got `#{meta.inspect($values)}`.";
   }

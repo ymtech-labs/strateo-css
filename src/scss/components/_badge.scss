@@ -1,0 +1,48 @@
+// =============================================================================
+// COMPONENTS / BADGE
+//
+//   <span class="badge">Nouveau</span>
+//   <span class="badge badge--success">Publié</span>
+//   <span class="badge badge--danger badge--solid">3</span>
+// =============================================================================
+
+@use "../tools" as *;
+
+// Each tone maps to a color role of the settings.
+$-tones: (
+  "neutral": "text-muted",
+  "success": "success",
+  "warning": "warning",
+  "danger": "danger",
+  "info": "info",
+);
+
+.badge {
+  --badge-color: #{color(primary)};
+
+  display: inline-flex;
+  gap: spacing(1);
+  align-items: center;
+
+  padding: 0.125rem spacing(2);
+  border-radius: token(radius, pill);
+
+  font-size: token(font-size, xs);
+  font-weight: token(font-weight, semibold);
+  line-height: 1.5;
+  color: color-mix(in oklch, var(--badge-color) 75%, #{color(text)});
+  white-space: nowrap;
+
+  background-color: color-mix(in oklch, var(--badge-color) 15%, transparent);
+
+  @each $tone, $role in $-tones {
+    &--#{$tone} {
+      --badge-color: #{color($role)};
+    }
+  }
+
+  &--solid {
+    color: color(background);
+    background-color: var(--badge-color);
+  }
+}
