@@ -19,6 +19,22 @@ recommande l'une ou l'autre selon le projet.
 4. **Utilitaires avec parcimonie.** Quelques classes `u-` pour un ajustement ponctuel, jamais pour
    reconstruire un composant.
 
+## Ce qui distingue Strateo CSS
+
+Deux points font la différence en pratique. Ils sont formulés ici avec leurs nuances.
+
+**Un style de composants portable.** Tailwind fonctionne lui aussi avec n'importe quel framework, ou
+sans framework. Ce qui devient dépendant d'un framework, c'est le design system construit avec lui : la
+réutilisation vit dans des composants React ou Vue, et le style est écrit dans leur JSX ou leur template.
+Avec Strateo CSS, **le style des composants lui-même** (`.card`, `.button--outline`) est du CSS
+autonome : il se réutilise tel quel dans un projet React, un thème WordPress, un site Astro ou une page
+HTML, sans réécriture.
+
+**Un DOM lisible.** Un nom de classe BEM dit l'intention de l'élément (`card card--featured`) plutôt que
+la liste de ses propriétés, ce qui facilite la lecture du HTML et le débogage dans les outils de
+développement. C'est en partie une question de préférence : les partisans de Tailwind trouvent plus clair
+de voir le style directement dans le balisage, et cet argument se défend tout autant.
+
 ## Vue d'ensemble
 
 |                  | Strateo CSS                                    | Tailwind CSS                                                              |
