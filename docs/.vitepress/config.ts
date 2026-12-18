@@ -1,0 +1,87 @@
+import { defineConfig } from 'vitepress';
+import { demoFence } from './markdown/demo-fence';
+
+const REPOSITORY = 'https://github.com/ymtech-labs/strateo-css';
+
+export default defineConfig({
+  lang: 'fr-FR',
+  title: 'Strateo CSS',
+  description:
+    'Framework Sass léger : ITCSS, composants BEM, design tokens et quelques utilitaires.',
+  // Sub-path when served from a project page (e.g. `/strateo-css/`).
+  base: process.env.DOCS_BASE ?? '/',
+  cleanUrls: true,
+  lastUpdated: true,
+
+  markdown: {
+    config: (md) => md.use(demoFence),
+  },
+
+  themeConfig: {
+    nav: [
+      { text: 'Guide', link: '/guide/installation', activeMatch: '/guide/' },
+      { text: 'Référence', link: '/reference/tokens', activeMatch: '/reference/' },
+    ],
+
+    sidebar: [
+      {
+        text: 'Démarrer',
+        items: [
+          { text: 'Installation', link: '/guide/installation' },
+          { text: 'Commandes', link: '/guide/commands' },
+        ],
+      },
+      {
+        text: 'Concepts',
+        items: [
+          { text: 'Architecture', link: '/guide/architecture' },
+          { text: 'Personnalisation', link: '/guide/customization' },
+        ],
+      },
+      {
+        text: 'Référence',
+        items: [
+          { text: 'Design tokens', link: '/reference/tokens' },
+          { text: 'Fonctions', link: '/reference/functions' },
+          { text: 'Mixins', link: '/reference/mixins' },
+        ],
+      },
+    ],
+
+    socialLinks: [{ icon: 'github', link: REPOSITORY }],
+
+    editLink: {
+      pattern: `${REPOSITORY}/edit/main/docs/:path`,
+      text: 'Modifier cette page sur GitHub',
+    },
+
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: 'Rechercher', buttonAriaLabel: 'Rechercher' },
+          modal: {
+            noResultsText: 'Aucun résultat pour',
+            resetButtonTitle: 'Effacer la recherche',
+            footer: { selectText: 'choisir', navigateText: 'naviguer', closeText: 'fermer' },
+          },
+        },
+      },
+    },
+
+    outline: { level: [2, 3], label: 'Sur cette page' },
+    docFooter: { prev: 'Page précédente', next: 'Page suivante' },
+    lastUpdated: { text: 'Mis à jour le' },
+    darkModeSwitchLabel: 'Apparence',
+    lightModeSwitchTitle: 'Passer au thème clair',
+    darkModeSwitchTitle: 'Passer au thème sombre',
+    sidebarMenuLabel: 'Menu',
+    returnToTopLabel: 'Retour en haut',
+    langMenuLabel: 'Langue',
+    notFound: {
+      title: 'Page introuvable',
+      quote: "Cette page n'existe pas ou a été déplacée.",
+      linkText: "Retour à l'accueil",
+    },
+  },
+});
