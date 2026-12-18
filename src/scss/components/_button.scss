@@ -10,9 +10,10 @@
 // own variant in a few lines without touching the base rules.
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
-.button {
+.#{s.$prefix}button {
   --button-fg: #{color(primary-contrast)};
   --button-bg: #{color(primary)};
   --button-bg-hover: color-mix(in oklch, var(--button-bg) 85%, #{color(text)});

@@ -3,6 +3,7 @@
 // Small typographic and layout adjustments.
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
 @include utilities(
@@ -15,17 +16,17 @@
   )
 );
 
-.u-text-muted {
+.#{s.$prefix}u-text-muted {
   color: color(text-muted);
 }
 
 // Single line, cut with an ellipsis.
-.u-truncate {
+.#{s.$prefix}u-truncate {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.u-w-full {
+.#{s.$prefix}u-w-full {
   inline-size: 100%;
 }

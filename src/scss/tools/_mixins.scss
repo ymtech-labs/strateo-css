@@ -6,6 +6,7 @@
 
 @use "sass:list";
 @use "sass:meta";
+@use "../settings" as s;
 @use "functions" as fn;
 
 /// Hides an element visually while keeping it available to assistive
@@ -59,7 +60,7 @@
   }
 }
 
-/// Generates a controlled set of utility classes: `.u-{name}-{key}`.
+/// Generates a controlled set of utility classes: `.{$prefix}u-{name}-{key}`.
 /// Values come from an explicit map, so the generated set stays small and
 /// intentional. The `utilities` cascade layer already wins over components,
 /// so `!important` is opt-in: use it only when a utility must also beat the
@@ -84,7 +85,7 @@
   }
 
   @each $key, $value in $values {
-    .u-#{$name}-#{$key} {
+    .#{s.$prefix}u-#{$name}-#{$key} {
       @each $property in $properties {
         #{$property}: #{$value}#{$flag};
       }

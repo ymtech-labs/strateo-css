@@ -49,7 +49,7 @@
 
   @each $group, $tokens in t.$token-groups {
     @each $name, $value in $tokens {
-      --#{$group}-#{$name}: #{-token-value($group, $name, $value)};
+      --#{s.$prefix}#{$group}-#{$name}: #{-token-value($group, $name, $value)};
     }
   }
 }
@@ -59,8 +59,8 @@
 @if s.$enable-dark-theme {
   [data-theme="light"],
   [data-theme="dark"] {
-    color: var(--color-text);
-    background-color: var(--color-background);
+    color: t.color(text);
+    background-color: t.color(background);
   }
 
   [data-theme="light"] {

@@ -18,9 +18,10 @@
 //   </form>
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
-.form {
+.#{s.$prefix}form {
   display: flex;
   flex-direction: column;
   gap: spacing(5);

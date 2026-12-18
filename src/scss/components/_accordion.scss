@@ -14,9 +14,10 @@
 // elsewhere (progressive enhancement).
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
-.accordion {
+.#{s.$prefix}accordion {
   overflow: hidden;
   border: 1px solid color(border);
   border-radius: token(radius, md);

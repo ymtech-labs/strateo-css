@@ -10,9 +10,10 @@
 //   </header>
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
-.header {
+.#{s.$prefix}header {
   position: sticky;
   z-index: z(header);
   inset-block-start: 0;

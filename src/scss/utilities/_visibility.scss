@@ -4,29 +4,30 @@
 // hiding a block around the `md` breakpoint is a recurring one-off need.
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
-.u-hidden {
+.#{s.$prefix}u-hidden {
   display: none;
 }
 
 // Hidden on screen, still read by assistive technologies.
-.u-visually-hidden {
+.#{s.$prefix}u-visually-hidden {
   @include visually-hidden;
 }
 
 // Skip links: hidden until focused.
-.u-visually-hidden-focusable {
+.#{s.$prefix}u-visually-hidden-focusable {
   @include visually-hidden($focusable: true);
 }
 
-.u-hidden-until-md {
+.#{s.$prefix}u-hidden-until-md {
   @include media-down(md) {
     display: none;
   }
 }
 
-.u-hidden-from-md {
+.#{s.$prefix}u-hidden-from-md {
   @include media-up(md) {
     display: none;
   }
