@@ -54,6 +54,34 @@ utility-first fait le choix inverse : le style est visible directement dans le H
 naviguer entre fichiers et de nommer les choses, et la réutilisation passe par les composants du
 framework JavaScript.
 
+## « Avec React, un composant Tailwind se modifie aussi à un seul endroit »
+
+C'est vrai, et c'est l'argument le plus solide de l'approche utility-first. Dans une application React,
+Vue ou Svelte, le composant JavaScript isole déjà le balisage et ses classes : changer l'apparence de
+toutes les cartes d'un design system se fait dans `Card.tsx`, une seule fois. L'argument du « style à un
+seul endroit » ne départage donc pas les deux approches dans ce contexte.
+
+Les différences sont ailleurs :
+
+- **Indépendance vis-à-vis du framework.** Le même `.card` fonctionne avec React, Vue, Astro, Twig,
+  WordPress ou du HTML pur. Un design system écrit en composants React + Tailwind reste lié à React :
+  le réutiliser dans un site PHP ou un e-mail transactionnel demande de le réécrire.
+- **Séparation des rôles.** Le composant décrit la structure et le comportement, la feuille de style
+  décrit l'apparence. Un changement visuel produit un diff dans le SCSS, sans toucher à la logique, et
+  inversement.
+- **Variantes portées par le CSS.** Une variante est un modifier (`card--featured`) qui ajuste des
+  custom properties. Il n'y a pas de chaînes de classes conditionnelles à assembler en JavaScript
+  (`clsx`, `cva`), et une variante peut changer à l'exécution (thème, section) sans nouveau rendu.
+  Tailwind v4 expose lui aussi ses tokens en custom properties : la différence porte sur les variantes
+  de composant, pas sur les tokens.
+- **DOM lisible.** Dans les outils de développement, `card card--featured` dit ce qu'est l'élément ;
+  une liste d'une quinzaine d'utilitaires dit seulement à quoi il ressemble, et se compare moins bien
+  d'un élément à l'autre.
+
+En revanche, pour une application entièrement en React ou Vue, avec une équipe déjà à l'aise avec
+Tailwind et sans besoin de réutiliser les styles hors de ce framework, **Tailwind reste un très bon
+choix**. Strateo CSS ne cherche pas à le remplacer dans ce cas.
+
 ## Quand choisir l'un ou l'autre ?
 
 **Strateo CSS convient bien quand :**
