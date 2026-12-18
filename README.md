@@ -1,10 +1,10 @@
-# YM CSS — Architecture & Development Guidelines
+# Strateo CSS — Architecture & Development Guidelines
 
 > A lightweight, reusable Sass framework built around ITCSS, BEM and selective utility classes.
 
 ## 1. Philosophie du projet
 
-YM CSS est un socle CSS modulaire conçu pour être réutilisé dans différents projets web.
+Strateo CSS est un socle CSS modulaire conçu pour être réutilisé dans différents projets web.
 
 Son objectif est de réduire la répétition du code, de standardiser les pratiques CSS et de faciliter la maintenance des interfaces.
 
@@ -25,15 +25,15 @@ Le framework ne cherche pas à reproduire Tailwind CSS.
 
 ## 2. Hiérarchie des responsabilités
 
-| Niveau | Responsabilité | Convention |
-|---|---|---|
-| Settings | Configuration globale | Sass maps et CSS variables |
-| Tools | Fonctions et mixins | Sass |
-| Generic | Normalisation globale | CSS |
-| Elements | Styles des éléments HTML | Sélecteurs HTML |
-| Objects | Structures de mise en page | Préfixe `o-` |
-| Components | Composants d'interface | BEM |
-| Utilities | Ajustements ponctuels | Préfixe `u-` |
+| Niveau     | Responsabilité             | Convention                 |
+| ---------- | -------------------------- | -------------------------- |
+| Settings   | Configuration globale      | Sass maps et CSS variables |
+| Tools      | Fonctions et mixins        | Sass                       |
+| Generic    | Normalisation globale      | CSS                        |
+| Elements   | Styles des éléments HTML   | Sélecteurs HTML            |
+| Objects    | Structures de mise en page | Préfixe `o-`               |
+| Components | Composants d'interface     | BEM                        |
+| Utilities  | Ajustements ponctuels      | Préfixe `u-`               |
 
 Chaque couche doit respecter sa responsabilité.
 
@@ -123,9 +123,12 @@ BEM signifie Block, Element, Modifier.
 Un composant indépendant.
 
 ```scss
-.card {}
-.button {}
-.navigation {}
+.card {
+}
+.button {
+}
+.navigation {
+}
 ```
 
 ### Element
@@ -133,10 +136,14 @@ Un composant indépendant.
 Une partie appartenant à un composant.
 
 ```scss
-.card__header {}
-.card__title {}
-.card__content {}
-.card__footer {}
+.card__header {
+}
+.card__title {
+}
+.card__content {
+}
+.card__footer {
+}
 ```
 
 Un élément ne doit pas être utilisé indépendamment de son block.
@@ -146,10 +153,14 @@ Un élément ne doit pas être utilisé indépendamment de son block.
 Une variante d'un block ou d'un élément.
 
 ```scss
-.card--featured {}
-.card--horizontal {}
-.button--primary {}
-.button--secondary {}
+.card--featured {
+}
+.card--horizontal {
+}
+.button--primary {
+}
+.button--secondary {
+}
 ```
 
 ### Exemple complet
@@ -161,15 +172,11 @@ Une variante d'un block ou d'un élément.
   </header>
 
   <div class="card__content">
-    <p class="card__description">
-      Description du contenu.
-    </p>
+    <p class="card__description">Description du contenu.</p>
   </div>
 
   <footer class="card__footer">
-    <button class="button button--primary">
-      Découvrir
-    </button>
+    <button class="button button--primary">Découvrir</button>
   </footer>
 </article>
 ```
@@ -227,7 +234,7 @@ Créer un modifier lorsque :
 Exemple :
 
 ```html
-<div class="card card--featured">
+<div class="card card--featured"></div>
 ```
 
 Ne pas créer un modifier uniquement pour changer une marge ponctuelle.
@@ -239,11 +246,16 @@ Les utilitaires utilisent obligatoirement le préfixe `u-`.
 Exemples :
 
 ```scss
-.u-mt-4 {}
-.u-mb-6 {}
-.u-p-4 {}
-.u-gap-4 {}
-.u-hidden {}
+.u-mt-4 {
+}
+.u-mb-6 {
+}
+.u-p-4 {
+}
+.u-gap-4 {
+}
+.u-hidden {
+}
 ```
 
 ### Utilisation autorisée
@@ -258,7 +270,7 @@ Les utilitaires sont adaptés aux ajustements ponctuels :
 Exemple :
 
 ```html
-<article class="card u-mb-6">
+<article class="card u-mb-6"></article>
 ```
 
 ### Utilisation déconseillée
@@ -268,13 +280,13 @@ Ne pas construire entièrement les composants avec des utilitaires.
 À éviter :
 
 ```html
-<div class="u-flex u-items-center u-gap-4 u-p-6 u-rounded-lg u-shadow-md">
+<div class="u-flex u-items-center u-gap-4 u-p-6 u-rounded-lg u-shadow-md"></div>
 ```
 
 Préférer :
 
 ```html
-<div class="card">
+<div class="card"></div>
 ```
 
 Puis définir les propriétés dans le fichier SCSS du composant.
@@ -314,10 +326,7 @@ Exemple :
 ```scss
 .o-grid {
   display: grid;
-  grid-template-columns: repeat(
-    var(--grid-columns, 2),
-    minmax(0, 1fr)
-  );
+  grid-template-columns: repeat(var(--grid-columns, 2), minmax(0, 1fr));
   gap: var(--grid-gap, 1rem);
 }
 ```
@@ -435,8 +444,8 @@ Cette utilisation doit rester limitée et documentée.
 Utiliser le système de modules Sass :
 
 ```scss
-@use "../settings/tokens" as *;
-@use "../tools/mixins" as *;
+@use '../settings/tokens' as *;
+@use '../tools/mixins' as *;
 ```
 
 Pour exposer les modules, utiliser `@forward`.
@@ -451,19 +460,19 @@ Interdictions :
 
 ## 13. Conventions de nommage
 
-| Élément | Convention |
-|---|---|
-| Block | `.card` |
-| Element | `.card__title` |
-| Modifier | `.card--featured` |
-| Object | `.o-container` |
-| Utility | `.u-mt-4` |
-| État | `.is-active` |
-| Présence | `.has-error` |
-| Variable Sass | `$spacing-scale` |
-| Variable CSS | `--spacing-4` |
-| Mixin | `media-up()` |
-| Fonction | `rem()` |
+| Élément       | Convention        |
+| ------------- | ----------------- |
+| Block         | `.card`           |
+| Element       | `.card__title`    |
+| Modifier      | `.card--featured` |
+| Object        | `.o-container`    |
+| Utility       | `.u-mt-4`         |
+| État          | `.is-active`      |
+| Présence      | `.has-error`      |
+| Variable Sass | `$spacing-scale`  |
+| Variable CSS  | `--spacing-4`     |
+| Mixin         | `media-up()`      |
+| Fonction      | `rem()`           |
 
 Les noms doivent être explicites, cohérents et indépendants du contexte métier.
 
@@ -503,7 +512,7 @@ La compilation doit rester fonctionnelle après chaque modification.
 
 ## 16. Philosophie finale
 
-YM CSS doit rester un framework :
+Strateo CSS doit rester un framework :
 
 - Léger.
 - Prévisible.
@@ -525,4 +534,50 @@ Sass mutualise la logique.
 
 Les utilitaires corrigent les besoins ponctuels.
 
-Cette hiérarchie constitue la règle architecturale fondamentale de YM CSS.
+Cette hiérarchie constitue la règle architecturale fondamentale de Strateo CSS.
+
+## 17. Outillage et démarrage
+
+| Outil                                                                    | Rôle                                                  |
+| ------------------------------------------------------------------------ | ----------------------------------------------------- |
+| [Node.js](https://nodejs.org/) 22+ et [pnpm](https://pnpm.io/) 10        | Runtime et gestionnaire de paquets                    |
+| [Dart Sass](https://sass-lang.com/dart-sass/) 2                          | Compilation, système de modules (`@use` / `@forward`) |
+| [Stylelint](https://stylelint.io/) 18 + `stylelint-config-standard-scss` | Règles SCSS, nommage BEM via `selector-class-pattern` |
+| `stylelint-config-clean-order`                                           | Ordre cohérent des propriétés                         |
+| [Prettier](https://prettier.io/) 3                                       | Formatage                                             |
+
+```sh
+pnpm install
+pnpm dev      # watch src/scss/main.scss -> dist/strateo.css
+pnpm build    # dist/strateo.css (+ source map) et dist/strateo.min.css
+pnpm lint     # stylelint + prettier --check
+```
+
+### Structure
+
+```text
+src/scss/
+├── settings/    tokens et maps de configuration (aucun CSS généré)
+├── tools/       fonctions et mixins (aucun CSS généré)
+├── generic/     reset, box-sizing, custom properties sur :root
+├── elements/    éléments HTML
+├── objects/     objets de layout, préfixe `o-`
+├── components/  composants BEM, sans préfixe
+├── utilities/   utilitaires, préfixe `u-`
+└── main.scss    point d'entrée, ordre des cascade layers
+legacy/          ancienne version du framework, migrée puis supprimée
+```
+
+Les couches generic à utilities sont placées dans des cascade layers natives (`@layer`) dans l'ordre ITCSS.
+Le CSS écrit par un projet hors de toute layer passe donc toujours devant celui du framework.
+
+### Utilisation dans un projet
+
+Copier `src/scss/` dans le projet, surcharger les settings avec `@use ... with (...)`,
+puis compiler `main.scss` avec la chaîne de build du projet.
+
+### Code legacy
+
+`legacy/` contient l'ancienne version basée sur `@import`. Ses parties utiles (accordéon pur CSS,
+modal sans script, mixins grid et flex, maps) sont migrées couche par couche, puis le dossier est supprimé.
+Il est ignoré par Stylelint et Prettier.

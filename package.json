@@ -1,18 +1,35 @@
 {
-    "name": "feo-framework",
-    "version": "0.0.1",
-    "description": "",
-    "license": "MIT",
-    "author": "Younes Manjal",
-    "scripts": {
-        "sass": "sass --watch ./src/assets/scss/:src/assets/css/",
-        "sass:compress": "sass --watch ./src/assets/scss/:public/assets/css/ --style compressed",
-        "dev": "five-server",
-        "serve": "yarn dev && yarn sass",
-        "build": "bash build.sh && yarn sass:compress",
-        "start": "npm run dev"
-    },
-    "devDependencies": {
-        "five-server": "^0.0.28"
-    }
+  "name": "strateo-css",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal Sass framework: ITCSS architecture, BEM components, design tokens and a small set of utilities.",
+  "license": "MIT",
+  "author": "Younes Manjal",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "sass src/scss/main.scss dist/strateo.css --style=expanded --source-map && sass src/scss/main.scss dist/strateo.min.css --style=compressed --no-source-map",
+    "dev": "sass --watch src/scss/main.scss dist/strateo.css",
+    "lint": "pnpm run lint:styles && pnpm run format:check",
+    "lint:styles": "stylelint \"src/**/*.scss\"",
+    "lint:styles:fix": "stylelint \"src/**/*.scss\" --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "sass": "^2.1.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-clean-order": "^10.0.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "stylelint-order": "^9.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher"
+    ]
+  }
 }
