@@ -19,16 +19,16 @@ le HTML. Cette page explique ce choix et le compare à l'approche utility-first 
 
 ## Deux approches
 
-|                        | Strateo CSS                                                             | Tailwind CSS                                                                           |
-| ---------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Unité de travail       | Le composant BEM, écrit en SCSS                                         | La classe utilitaire, composée dans le HTML                                            |
-| Où vit le style        | Dans les feuilles de style                                              | Dans les attributs `class` du balisage                                                 |
-| HTML                   | Sémantique et court : `class="card card--featured"`                     | Descriptif et long : une classe par déclaration                                        |
-| Poids du CSS           | Fixe, connu à l'avance, réglable par [imports à la carte](./a-la-carte) | Généré à la demande en scannant les sources : seules les classes utilisées sont émises |
-| Design tokens          | Maps Sass, émises en custom properties                                  | Variables de thème (`@theme`), émises en custom properties                             |
-| Réutilisation          | Un composant = un nom de classe                                         | Un composant du framework JS, ou `@apply`                                              |
-| Outillage requis       | Un compilateur Sass                                                     | Le moteur Tailwind dans la chaîne de build                                             |
-| Courbe d'apprentissage | Connaître BEM, ITCSS et Sass                                            | Connaître le vocabulaire des utilitaires                                               |
+|                        | Strateo CSS                                                                    | Tailwind CSS                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Unité de travail       | Le composant BEM, écrit en SCSS                                                | La classe utilitaire, composée dans le HTML                                            |
+| Où vit le style        | Dans les feuilles de style                                                     | Dans les attributs `class` du balisage                                                 |
+| HTML                   | Sémantique et court : `class="card card--featured"`                            | Descriptif et long : une classe par déclaration                                        |
+| Poids du CSS           | Fixe, connu à l'avance, réglable par [imports à la carte](./selective-imports) | Généré à la demande en scannant les sources : seules les classes utilisées sont émises |
+| Design tokens          | Maps Sass, émises en custom properties                                         | Variables de thème (`@theme`), émises en custom properties                             |
+| Réutilisation          | Un composant = un nom de classe                                                | Un composant du framework JS, ou `@apply`                                              |
+| Outillage requis       | Un compilateur Sass                                                            | Le moteur Tailwind dans la chaîne de build                                             |
+| Courbe d'apprentissage | Connaître BEM, ITCSS et Sass                                                   | Connaître le vocabulaire des utilitaires                                               |
 
 ### Poids fixe ou généré à la demande
 
@@ -37,7 +37,7 @@ réel, et reste petit même sur de gros projets. En contrepartie, le CSS dépend
 
 Strateo CSS produit un CSS fixe : environ 20 Ko minifié pour tout le framework (4,5 Ko gzip), qui ne
 grandit pas avec le nombre de pages puisque les pages réutilisent les mêmes composants. Pour aller plus
-bas, on retire des fichiers avec les [imports à la carte](./a-la-carte).
+bas, on retire des fichiers avec les [imports à la carte](./selective-imports).
 
 ### HTML sémantique
 
