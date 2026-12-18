@@ -39,6 +39,14 @@ features:
 3. **Sass pour mutualiser** : tokens, fonctions et mixins, vérifiés à la compilation.
 4. **Utilitaires avec parcimonie** : quelques classes `u-` pour les ajustements ponctuels.
 
-Le résultat : un CSS indépendant de tout framework JavaScript, avec un socle léger que l'on réduit
-encore avec les [imports à la carte](/guide/selective-imports). Pour une comparaison objective avec Tailwind CSS, avec ses limites, et un tableau
+### Ce qui fait la différence
+
+- **Un style de composants portable.** Tailwind fonctionne aussi partout, mais un design system Tailwind
+  vit le plus souvent dans des composants React ou Vue. Ici, le style des composants (`.card`, `.button`) est du CSS
+  autonome, réutilisable tel quel en React, WordPress, Astro ou HTML pur.
+- **Un DOM lisible.** Les classes disent ce qu'est l'élément (`card card--featured`) plutôt que la liste
+  de ses propriétés. Un avantage de lisibilité, et en partie une affaire de préférence.
+
+Le socle est léger, et on le réduit encore avec les [imports à la carte](/guide/selective-imports).
+Pour une comparaison objective avec Tailwind CSS, avec ses limites, et un tableau
 qui recommande l'un ou l'autre selon le projet, lisez la page [Philosophie](/guide/philosophy).
