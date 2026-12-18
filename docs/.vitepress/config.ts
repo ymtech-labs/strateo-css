@@ -20,6 +20,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: 'Guide', link: '/guide/installation', activeMatch: '/guide/' },
+      { text: 'Composants', link: '/components/button', activeMatch: '/components/' },
       { text: 'Référence', link: '/reference/tokens', activeMatch: '/reference/' },
     ],
 
@@ -41,9 +42,24 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Composants',
+        items: [
+          { text: 'Accordion', link: '/components/accordion' },
+          { text: 'Badge', link: '/components/badge' },
+          { text: 'Button', link: '/components/button' },
+          { text: 'Card', link: '/components/card' },
+          { text: 'Form', link: '/components/form' },
+          { text: 'Header', link: '/components/header' },
+          { text: 'Modal', link: '/components/modal' },
+          { text: 'Navigation', link: '/components/navigation' },
+        ],
+      },
+      {
         text: 'Référence',
         items: [
           { text: 'Design tokens', link: '/reference/tokens' },
+          { text: 'Objets', link: '/reference/objects' },
+          { text: 'Utilitaires', link: '/reference/utilities' },
           { text: 'Fonctions', link: '/reference/functions' },
           { text: 'Mixins', link: '/reference/mixins' },
         ],
