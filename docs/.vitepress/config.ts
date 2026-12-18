@@ -28,7 +28,7 @@ export default defineConfig({
         text: 'Démarrer',
         items: [
           { text: 'Installation', link: '/guide/installation' },
-          { text: 'Imports à la carte', link: '/guide/a-la-carte' },
+          { text: 'Imports à la carte', link: '/guide/selective-imports' },
           { text: 'Commandes', link: '/guide/commands' },
         ],
       },

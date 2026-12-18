@@ -128,6 +128,6 @@ getComputedStyle(document.documentElement).getPropertyValue('--spacing-4'); // "
 ## Étapes suivantes
 
 - [Personnaliser les tokens](./customization) de votre projet.
-- Ne charger que ce dont vous avez besoin avec les [imports à la carte](./a-la-carte), et centraliser la
+- Ne charger que ce dont vous avez besoin avec les [imports à la carte](./selective-imports), et centraliser la
   configuration dans un fichier `_theme.scss`.
 - Découvrir les [fonctions](../reference/functions) et les [mixins](../reference/mixins).

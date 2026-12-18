@@ -35,7 +35,7 @@ Strateo CSS convient aux projets dont le HTML vient de templates, d'un CMS ou d'
 équipes qui préfèrent séparer structure et présentation. Tailwind convient aux interfaces faites de
 composants JavaScript et au prototypage rapide.
 
-Détails : [Philosophie](https://ymtech-labs.github.io/strateo-css/guide/philosophy) et [Imports à la carte](https://ymtech-labs.github.io/strateo-css/guide/a-la-carte).
+Détails : [Philosophie](https://ymtech-labs.github.io/strateo-css/guide/philosophy) et [Imports à la carte](https://ymtech-labs.github.io/strateo-css/guide/selective-imports).
 
 ## 2. Hiérarchie des responsabilités
 
@@ -644,4 +644,4 @@ Copier `src/scss/` dans le projet, surcharger les settings avec `@use ... with (
 puis compiler `main.scss` avec la chaîne de build du projet.
 
 Chaque couche a aussi son point d'entrée (`strateo/generic`, `strateo/components`...), pour ne charger
-que ce qui sert : voir [Imports à la carte](https://ymtech-labs.github.io/strateo-css/guide/a-la-carte).
+que ce qui sert : voir [Imports à la carte](https://ymtech-labs.github.io/strateo-css/guide/selective-imports).

@@ -22,7 +22,7 @@
 //   @use "strateo/main";
 
 // Each layer has its own entry point (`strateo/components`...), which also
-// makes partial imports possible: see docs/guide/a-la-carte.md.
+// makes partial imports possible: see docs/guide/selective-imports.md.
 
 @use "layers";
 @use "generic";
