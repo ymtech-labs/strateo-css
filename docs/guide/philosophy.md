@@ -169,3 +169,8 @@ Les classes `u-` existent pour les cas où écrire un modifier serait disproport
 Dès qu'une même combinaison revient, elle appartient au composant. Le jeu d'utilitaires reste
 volontairement petit (espacements, visibilité, quelques helpers). Il n'a pas de préfixes d'état ou de
 breakpoint (`hover:`, `md:`…) : seuls deux helpers de visibilité dépendent de la largeur d'écran.
+
+::: info Pourquoi « Strateo » ?
+Le nom vient de _strate_, une couche. Il rappelle l'empilement des couches ITCSS et des cascade layers
+natives sur lesquelles repose le framework. Le suffixe _-eo_ en fait un nom court et facile à retenir.
+:::
