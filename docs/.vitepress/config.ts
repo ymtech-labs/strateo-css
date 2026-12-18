@@ -22,6 +22,7 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/installation', activeMatch: '/guide/' },
       { text: 'Composants', link: '/components/button', activeMatch: '/components/' },
       { text: 'Référence', link: '/reference/tokens', activeMatch: '/reference/' },
+      { text: 'Playground', link: '/playground' },
     ],
 
     sidebar: [
@@ -58,6 +59,7 @@ export default defineConfig({
         text: 'Référence',
         items: [
           { text: 'Design tokens', link: '/reference/tokens' },
+          { text: 'Playground', link: '/playground' },
           { text: 'Objets', link: '/reference/objects' },
           { text: 'Utilitaires', link: '/reference/utilities' },
           { text: 'Fonctions', link: '/reference/functions' },

@@ -13,8 +13,8 @@ hero:
       text: Philosophie
       link: /guide/philosophy
     - theme: alt
-      text: Design tokens
-      link: /reference/tokens
+      text: Playground
+      link: /playground
     - theme: alt
       text: GitHub
       link: https://github.com/ymtech-labs/strateo-css
