@@ -4,11 +4,14 @@ layout: home
 hero:
   name: Strateo CSS
   text: Un socle Sass léger et prévisible
-  tagline: ITCSS pour structurer, BEM d'abord, Sass pour mutualiser, utilitaires avec parcimonie.
+  tagline: BEM d'abord, ITCSS pour structurer, Sass pour mutualiser, utilitaires avec parcimonie.
   actions:
     - theme: brand
       text: Installation
       link: /guide/installation
+    - theme: alt
+      text: Philosophie
+      link: /guide/philosophy
     - theme: alt
       text: Design tokens
       link: /reference/tokens
@@ -26,3 +29,16 @@ features:
   - title: Utilitaires u-
     details: Un petit jeu de classes générées depuis les maps Sass, pour les ajustements ponctuels uniquement.
 ---
+
+## La philosophie en bref
+
+1. **BEM d'abord** : l'interface se construit avec des composants nommés (`.card`, `.card__title`,
+   `.card--featured`), pas en accumulant des classes dans le HTML.
+2. **ITCSS pour structurer** : des couches rangées par portée et par spécificité, dans des cascade
+   layers natives.
+3. **Sass pour mutualiser** : tokens, fonctions et mixins, vérifiés à la compilation.
+4. **Utilitaires avec parcimonie** : quelques classes `u-` pour les ajustements ponctuels.
+
+Le résultat : un CSS indépendant de tout framework JavaScript, au poids fixe et réglable avec les
+[imports à la carte](/guide/selective-imports). Pour la comparaison avec Tailwind CSS et quand choisir
+l'un ou l'autre, lisez la page [Philosophie](/guide/philosophy).
