@@ -1,8 +1,7 @@
 # Architecture
 
 Strateo CSS suit une philosophie simple : **BEM d'abord, ITCSS pour structurer, Sass pour mutualiser,
-utilitaires avec parcimonie**. Le framework ne cherche pas à reproduire Tailwind CSS : on construit une
-interface avec des composants, pas en accumulant des classes dans le HTML.
+utilitaires avec parcimonie** (voir [Philosophie](./philosophy)).
 
 ## Les couches ITCSS
 
@@ -27,7 +26,8 @@ src/scss/
 ├── objects/     objets de layout (o-container, o-grid, o-stack)
 ├── components/  composants BEM
 ├── utilities/   utilitaires u-
-└── main.scss    point d'entrée
+├── _layers.scss ordre des cascade layers
+└── main.scss    point d'entrée complet
 ```
 
 ## Cascade layers
