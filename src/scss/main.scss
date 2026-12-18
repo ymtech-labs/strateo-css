@@ -43,3 +43,20 @@
   @include meta.load-css("objects/stack");
   @include meta.load-css("objects/grid");
 }
+
+@layer components {
+  @include meta.load-css("components/button");
+  @include meta.load-css("components/card");
+  @include meta.load-css("components/badge");
+  @include meta.load-css("components/header");
+  @include meta.load-css("components/navigation");
+  @include meta.load-css("components/form");
+  @include meta.load-css("components/accordion");
+  @include meta.load-css("components/modal");
+}
+
+@layer utilities {
+  @include meta.load-css("utilities/spacing");
+  @include meta.load-css("utilities/visibility");
+  @include meta.load-css("utilities/helpers");
+}

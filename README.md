@@ -565,7 +565,6 @@ src/scss/
 ├── components/  composants BEM, sans préfixe
 ├── utilities/   utilitaires, préfixe `u-`
 └── main.scss    point d'entrée, ordre des cascade layers
-legacy/          ancienne version du framework, migrée puis supprimée
 ```
 
 Les couches generic à utilities sont placées dans des cascade layers natives (`@layer`) dans l'ordre ITCSS.
@@ -608,13 +607,19 @@ et `data-theme="light"` ou `data-theme="dark"` le force sur n'importe quel sous-
 | `visually-hidden`, `focus-ring`                           | Mixins d'accessibilité                                                  |
 | `utilities(mt, margin-block-start, $values)`              | Génération contrôlée de classes `u-*`                                   |
 
+### Composants et utilitaires fournis
+
+| Couche     | Contenu                                                                                                                                                                                                                |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Objects    | `o-container`, `o-stack`, `o-grid`                                                                                                                                                                                     |
+| Components | `button`, `card`, `badge`, `header`, `navigation`, `form`, `accordion`, `modal`                                                                                                                                        |
+| Utilities  | `u-mt-*`, `u-mb-*`, `u-p-*`, `u-px-*`, `u-py-*`, `u-gap-*`, `u-mx-auto`, `u-hidden`, `u-visually-hidden`, `u-hidden-until-md`, `u-hidden-from-md`, `u-text-start/center/end`, `u-text-muted`, `u-truncate`, `u-w-full` |
+
+`navigation` (menu mobile), `modal` et `accordion` fonctionnent sans JavaScript, grâce à la Popover API
+et à `<details>`. Les utilitaires n'utilisent pas `!important` : la cascade layer `utilities` passe déjà
+devant les composants, et le CSS du projet garde la main.
+
 ### Utilisation dans un projet
 
 Copier `src/scss/` dans le projet, surcharger les settings avec `@use ... with (...)`,
 puis compiler `main.scss` avec la chaîne de build du projet.
-
-### Code legacy
-
-`legacy/` contient l'ancienne version basée sur `@import`. Ses parties utiles (accordéon pur CSS,
-modal sans script, mixins grid et flex, maps) sont migrées couche par couche, puis le dossier est supprimé.
-Il est ignoré par Stylelint et Prettier.
