@@ -1,10 +1,10 @@
-# YM CSS — Architecture & Development Guidelines
+# Strateo CSS — Architecture & Development Guidelines
 
 > A lightweight, reusable Sass framework built around ITCSS, BEM and selective utility classes.
 
 ## 1. Philosophie du projet
 
-YM CSS est un socle CSS modulaire conçu pour être réutilisé dans différents projets web.
+Strateo CSS est un socle CSS modulaire conçu pour être réutilisé dans différents projets web.
 
 Son objectif est de réduire la répétition du code, de standardiser les pratiques CSS et de faciliter la maintenance des interfaces.
 
@@ -512,7 +512,7 @@ La compilation doit rester fonctionnelle après chaque modification.
 
 ## 16. Philosophie finale
 
-YM CSS doit rester un framework :
+Strateo CSS doit rester un framework :
 
 - Léger.
 - Prévisible.
@@ -534,7 +534,7 @@ Sass mutualise la logique.
 
 Les utilitaires corrigent les besoins ponctuels.
 
-Cette hiérarchie constitue la règle architecturale fondamentale de YM CSS.
+Cette hiérarchie constitue la règle architecturale fondamentale de Strateo CSS.
 
 ## 17. Outillage et démarrage
 
@@ -548,8 +548,8 @@ Cette hiérarchie constitue la règle architecturale fondamentale de YM CSS.
 
 ```sh
 pnpm install
-pnpm dev      # watch src/scss/main.scss -> dist/ym.css
-pnpm build    # dist/ym.css (+ source map) et dist/ym.min.css
+pnpm dev      # watch src/scss/main.scss -> dist/strateo.css
+pnpm build    # dist/strateo.css (+ source map) et dist/strateo.min.css
 pnpm lint     # stylelint + prettier --check
 ```
 
