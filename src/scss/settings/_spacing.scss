@@ -24,3 +24,8 @@ $-default-spacing: (
 /// @type Map
 $spacing: () !default;
 $spacing: map.merge($-default-spacing, $spacing);
+
+/// Steps of the scale that get spacing utilities (`.u-mt-4`, `.u-p-6`...).
+/// Kept short on purpose: every step adds one class per utility.
+/// @type List
+$utility-spacing-steps: (0, 2, 4, 6, 8, 12) !default;

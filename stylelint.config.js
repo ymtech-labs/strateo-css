@@ -14,7 +14,7 @@ const BEM_CLASS = new RegExp(`^(?:[ou]-)?${KEBAB}(?:__${KEBAB})?(?:--${KEBAB})?$
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-standard-scss', 'stylelint-config-clean-order'],
-  ignoreFiles: ['dist/**', 'legacy/**', 'node_modules/**'],
+  ignoreFiles: ['dist/**', 'node_modules/**'],
   rules: {
     'selector-class-pattern': [
       BEM_CLASS,

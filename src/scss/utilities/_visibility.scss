@@ -1,0 +1,33 @@
+// =============================================================================
+// UTILITIES / VISIBILITY
+// The only responsive utilities of the framework, on purpose: showing or
+// hiding a block around the `md` breakpoint is a recurring one-off need.
+// =============================================================================
+
+@use "../tools" as *;
+
+.u-hidden {
+  display: none;
+}
+
+// Hidden on screen, still read by assistive technologies.
+.u-visually-hidden {
+  @include visually-hidden;
+}
+
+// Skip links: hidden until focused.
+.u-visually-hidden-focusable {
+  @include visually-hidden($focusable: true);
+}
+
+.u-hidden-until-md {
+  @include media-down(md) {
+    display: none;
+  }
+}
+
+.u-hidden-from-md {
+  @include media-up(md) {
+    display: none;
+  }
+}
