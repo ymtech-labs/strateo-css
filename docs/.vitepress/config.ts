@@ -28,12 +28,14 @@ export default defineConfig({
         text: 'Démarrer',
         items: [
           { text: 'Installation', link: '/guide/installation' },
+          { text: 'Imports à la carte', link: '/guide/selective-imports' },
           { text: 'Commandes', link: '/guide/commands' },
         ],
       },
       {
         text: 'Concepts',
         items: [
+          { text: 'Philosophie', link: '/guide/philosophy' },
           { text: 'Architecture', link: '/guide/architecture' },
           { text: 'Personnalisation', link: '/guide/customization' },
         ],

@@ -23,6 +23,21 @@ Les utilitaires ne constituent pas une méthode de construction des interfaces. 
 
 Le framework ne cherche pas à reproduire Tailwind CSS.
 
+### Strateo CSS et Tailwind CSS
+
+Les deux approches visent un CSS cohérent, fondé sur des design tokens, mais par des chemins opposés.
+Tailwind compose l'interface dans le HTML avec des classes utilitaires, et génère à la demande les
+seules classes utilisées. Strateo CSS garde le HTML sémantique (`class="card card--featured"`) et
+place le style dans des composants BEM écrits en SCSS : le CSS est fixe et connu à l'avance, et l'on
+réduit son poids en ne chargeant que les couches ou composants utiles. Limite assumée : ce CSS
+grandit avec chaque composant du projet, alors que celui de Tailwind tend à plafonner.
+
+Strateo CSS convient aux projets dont le HTML vient de templates, d'un CMS ou d'un back-end, et aux
+équipes qui préfèrent séparer structure et présentation. Tailwind convient aux interfaces faites de
+composants JavaScript et au prototypage rapide.
+
+Détails : [Philosophie](https://ymtech-labs.github.io/strateo-css/guide/philosophy) et [Imports à la carte](https://ymtech-labs.github.io/strateo-css/guide/selective-imports).
+
 ## 2. Hiérarchie des responsabilités
 
 | Niveau     | Responsabilité             | Convention                 |
@@ -568,7 +583,8 @@ src/scss/
 ├── objects/     objets de layout, préfixe `o-`
 ├── components/  composants BEM, sans préfixe
 ├── utilities/   utilitaires, préfixe `u-`
-└── main.scss    point d'entrée, ordre des cascade layers
+├── _layers.scss  ordre des cascade layers
+└── main.scss    point d'entrée complet
 ```
 
 Les couches generic à utilities sont placées dans des cascade layers natives (`@layer`) dans l'ordre ITCSS.
@@ -627,3 +643,6 @@ devant les composants, et le CSS du projet garde la main.
 
 Copier `src/scss/` dans le projet, surcharger les settings avec `@use ... with (...)`,
 puis compiler `main.scss` avec la chaîne de build du projet.
+
+Chaque couche a aussi son point d'entrée (`strateo/generic`, `strateo/components`...), pour ne charger
+que ce qui sert : voir [Imports à la carte](https://ymtech-labs.github.io/strateo-css/guide/selective-imports).

@@ -21,42 +21,12 @@
 //   @use "strateo/settings" with ($colors: (primary: #0f766e));
 //   @use "strateo/main";
 
-@use "sass:meta";
+// Each layer has its own entry point (`strateo/components`...), which also
+// makes partial imports possible: see docs/guide/selective-imports.md.
 
-@layer generic, elements, objects, components, utilities;
-
-@layer generic {
-  @include meta.load-css("generic/box-sizing");
-  @include meta.load-css("generic/reset");
-  @include meta.load-css("generic/custom-properties");
-}
-
-@layer elements {
-  @include meta.load-css("elements/typography");
-  @include meta.load-css("elements/links");
-  @include meta.load-css("elements/images");
-  @include meta.load-css("elements/forms");
-}
-
-@layer objects {
-  @include meta.load-css("objects/container");
-  @include meta.load-css("objects/stack");
-  @include meta.load-css("objects/grid");
-}
-
-@layer components {
-  @include meta.load-css("components/button");
-  @include meta.load-css("components/card");
-  @include meta.load-css("components/badge");
-  @include meta.load-css("components/header");
-  @include meta.load-css("components/navigation");
-  @include meta.load-css("components/form");
-  @include meta.load-css("components/accordion");
-  @include meta.load-css("components/modal");
-}
-
-@layer utilities {
-  @include meta.load-css("utilities/spacing");
-  @include meta.load-css("utilities/visibility");
-  @include meta.load-css("utilities/helpers");
-}
+@use "layers";
+@use "generic";
+@use "elements";
+@use "objects";
+@use "components";
+@use "utilities";
