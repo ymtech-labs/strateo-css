@@ -551,7 +551,11 @@ pnpm install
 pnpm dev      # watch src/scss/main.scss -> dist/strateo.css
 pnpm build    # dist/strateo.css (+ source map) et dist/strateo.min.css
 pnpm lint     # stylelint + prettier --check
+pnpm docs:dev # site de documentation en local (VitePress)
 ```
+
+La documentation complète (installation, commandes, tokens, fonctions, mixins, exemples live) est
+dans [`docs/`](docs/) : `pnpm docs:dev` pour la consulter, `pnpm docs:build` pour la générer.
 
 ### Structure
 

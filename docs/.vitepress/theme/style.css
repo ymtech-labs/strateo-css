@@ -1,0 +1,24 @@
+/* Documentation theme only: Strateo CSS itself is never loaded here, it lives in the demo iframes. */
+
+:root {
+  --vp-c-brand-1: oklch(50% 0.13 255deg);
+  --vp-c-brand-2: oklch(56% 0.13 255deg);
+  --vp-c-brand-3: oklch(62% 0.12 255deg);
+  --vp-c-brand-soft: oklch(50% 0.13 255deg / 14%);
+}
+
+.dark {
+  --vp-c-brand-1: oklch(72% 0.12 255deg);
+  --vp-c-brand-2: oklch(66% 0.12 255deg);
+  --vp-c-brand-3: oklch(60% 0.12 255deg);
+}
+
+/* Preview and source read as one block. */
+.demo-block {
+  margin: 16px 0;
+}
+
+.demo-block div[class*='language-'] {
+  margin: 0 !important;
+  border-radius: 0 0 8px 8px !important;
+}

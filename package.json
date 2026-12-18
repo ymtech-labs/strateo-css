@@ -17,7 +17,10 @@
     "lint:styles": "stylelint \"src/**/*.scss\"",
     "lint:styles:fix": "stylelint \"src/**/*.scss\" --fix",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
     "prettier": "^3.10.3",
@@ -25,11 +28,14 @@
     "stylelint": "^18.2.0",
     "stylelint-config-clean-order": "^10.0.0",
     "stylelint-config-standard-scss": "^18.0.0",
-    "stylelint-order": "^9.0.0"
+    "stylelint-order": "^9.0.0",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.48"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "@parcel/watcher"
+      "@parcel/watcher",
+      "esbuild"
     ]
   }
 }
