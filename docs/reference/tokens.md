@@ -20,7 +20,9 @@ réelles.
 }
 ```
 
-Pour modifier ou ajouter des valeurs, voir [Personnalisation](../guide/customization).
+Pour modifier ou ajouter des valeurs, voir [Personnalisation](../guide/customization). Pour essayer
+des valeurs en direct, ouvrez « Essayer en direct » sous les couleurs, les espacements et les rayons,
+ou le [Playground](../playground) complet.
 
 ## Couleurs
 
@@ -29,17 +31,23 @@ clair ou sombre de cette documentation. Map : `$colors` et `$colors-dark`.
 
 <TokenTable group="color" />
 
+<TokenPlayground :groups="['color']" compact />
+
 ## Espacements
 
 Base de 4px : la clé est un multiple de la base, `spacing(4)` vaut `1rem`. Map : `$spacing`.
 
 <TokenTable group="spacing" />
 
+<TokenPlayground :groups="['spacing']" compact />
+
 ## Rayons
 
 Map : `$radii`.
 
 <TokenTable group="radius" />
+
+<TokenPlayground :groups="['radius']" compact />
 
 ## Ombres
 
