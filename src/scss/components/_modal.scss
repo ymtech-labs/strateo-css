@@ -16,9 +16,10 @@
 //   </dialog>
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
-.modal {
+.#{s.$prefix}modal {
   translate: 0 1rem;
 
   overflow: auto;

@@ -10,17 +10,46 @@
   "engines": {
     "node": ">=22"
   },
+  "files": [
+    "dist",
+    "src/scss"
+  ],
+  "style": "./dist/strateo.min.css",
+  "sass": "./src/scss/main.scss",
+  "exports": {
+    ".": {
+      "sass": "./src/scss/main.scss",
+      "style": "./dist/strateo.min.css",
+      "default": "./dist/strateo.min.css"
+    },
+    "./prefixed": {
+      "style": "./dist/strateo.prefixed.min.css",
+      "default": "./dist/strateo.prefixed.min.css"
+    },
+    "./settings": {
+      "sass": "./src/scss/settings/_index.scss"
+    },
+    "./tools": {
+      "sass": "./src/scss/tools/_index.scss"
+    },
+    "./scss/*": "./src/scss/*",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
   "scripts": {
-    "build": "sass src/scss/main.scss dist/strateo.css --style=expanded --source-map && sass src/scss/main.scss dist/strateo.min.css --style=compressed --no-source-map",
+    "build": "pnpm run build:default && pnpm run build:prefixed",
+    "build:default": "sass src/scss/main.scss dist/strateo.css --style=expanded --source-map && sass src/scss/main.scss dist/strateo.min.css --style=compressed --no-source-map",
+    "build:prefixed": "sass --load-path=src/scss build/strateo.prefixed.scss dist/strateo.prefixed.css --style=expanded --source-map && sass --load-path=src/scss build/strateo.prefixed.scss dist/strateo.prefixed.min.css --style=compressed --no-source-map",
     "dev": "sass --watch src/scss/main.scss dist/strateo.css",
     "lint": "pnpm run lint:styles && pnpm run format:check",
-    "lint:styles": "stylelint \"src/**/*.scss\"",
-    "lint:styles:fix": "stylelint \"src/**/*.scss\" --fix",
+    "lint:styles": "stylelint \"{src,build}/**/*.scss\"",
+    "lint:styles:fix": "stylelint \"{src,build}/**/*.scss\" --fix",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "prepack": "pnpm run build"
   },
   "devDependencies": {
     "prettier": "^3.10.3",

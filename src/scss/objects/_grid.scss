@@ -12,14 +12,18 @@
 //      <div class="o-grid o-grid--cols-3">…</div>
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
 $-column-counts: (2, 3, 4);
 
-.o-grid {
+.#{s.$prefix}o-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--o-grid-min, 16rem), 100%), 1fr));
-  gap: var(--o-grid-gap, #{spacing(4)});
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--#{s.$prefix}o-grid-min, 16rem), 100%), 1fr)
+  );
+  gap: var(--#{s.$prefix}o-grid-gap, #{spacing(4)});
 
   @each $count in $-column-counts {
     &--cols-#{$count} {

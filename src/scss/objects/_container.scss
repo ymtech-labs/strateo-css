@@ -13,23 +13,23 @@
 @use "../settings" as s;
 @use "../tools" as *;
 
-.o-container {
-  --o-container-gutter: #{fluid(16px, 32px)};
+.#{s.$prefix}o-container {
+  --#{s.$prefix}o-container-gutter: #{fluid(16px, 32px)};
 
   inline-size: min(
-    100% - 2 * var(--o-container-gutter),
-    var(--o-container-max, #{token(container, lg)})
+    100% - 2 * var(--#{s.$prefix}o-container-gutter),
+    var(--#{s.$prefix}o-container-max, #{token(container, lg)})
   );
   margin-inline: auto;
 
   // One modifier per container width defined in the settings.
   @each $size, $_ in s.$containers {
     &--#{$size} {
-      --o-container-max: #{token(container, $size)};
+      --#{s.$prefix}o-container-max: #{token(container, $size)};
     }
   }
 
   &--full {
-    --o-container-max: 100%;
+    --#{s.$prefix}o-container-max: 100%;
   }
 }

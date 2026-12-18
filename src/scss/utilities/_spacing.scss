@@ -31,6 +31,6 @@ $-values: ();
   @include utilities($name, $property, $-values);
 }
 
-.u-mx-auto {
+.#{s.$prefix}u-mx-auto {
   margin-inline: auto;
 }

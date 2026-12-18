@@ -115,7 +115,7 @@ $token-groups: (
 /// silently producing an invalid `var()`.
 /// @param {String} $group - A key of `$token-groups` (color, spacing, radius...).
 /// @param {String | Number} $name - Token name in that group.
-/// @return {String} `var(--{group}-{name})`.
+/// @return {String} `var(--{prefix}{group}-{name})`.
 /// @example scss
 ///   border-radius: token(radius, md); // var(--radius-md)
 @function token($group, $name) {
@@ -138,7 +138,7 @@ $token-groups: (
     @error "Unknown #{$group} token `#{$name}`. Available: #{map.keys($tokens)}.";
   }
 
-  @return var(--#{$group}-#{$name});
+  @return var(--#{s.$prefix}#{$group}-#{$name});
 }
 
 /// Shorthand for `token(color, $name)`.

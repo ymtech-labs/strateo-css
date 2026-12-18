@@ -1,0 +1,8 @@
+// Precompiled variant with every class and token namespaced with `st-`,
+// for projects that load Strateo next to other CSS without Sass.
+// Sass users set the prefix themselves: @use "strateo/settings" with ($prefix: "...").
+
+@use "settings" with (
+  $prefix: "st-"
+);
+@use "main";

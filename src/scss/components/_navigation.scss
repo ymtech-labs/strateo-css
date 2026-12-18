@@ -15,9 +15,10 @@
 // sidebar). Add `navigation--vertical` for a stacked list.
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
-.navigation {
+.#{s.$prefix}navigation {
   &__toggle {
     cursor: pointer;
 

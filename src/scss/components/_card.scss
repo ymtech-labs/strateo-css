@@ -14,9 +14,10 @@
 // width the card actually gets (grid cell, sidebar...), not with the viewport.
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
-.card {
+.#{s.$prefix}card {
   container: card / inline-size;
   overflow: hidden;
   display: flex;

@@ -6,6 +6,7 @@
 //   <span class="badge badge--danger badge--solid">3</span>
 // =============================================================================
 
+@use "../settings" as s;
 @use "../tools" as *;
 
 // Each tone maps to a color role of the settings.
@@ -17,7 +18,7 @@ $-tones: (
   "info": "info",
 );
 
-.badge {
+.#{s.$prefix}badge {
   --badge-color: #{color(primary)};
 
   display: inline-flex;
