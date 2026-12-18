@@ -1,0 +1,92 @@
+// =============================================================================
+// TOOLS / MIXINS
+// Only patterns that need several declarations or generate rules.
+// No CSS output.
+// =============================================================================
+
+@use "sass:list";
+@use "sass:meta";
+@use "functions" as fn;
+
+/// Hides an element visually while keeping it available to assistive
+/// technologies. Pass `$focusable: true` to reveal it on focus (skip links).
+/// @param {Bool} $focusable [false]
+/// @example scss
+///   .navigation__label { @include visually-hidden; }
+@mixin visually-hidden($focusable: false) {
+  position: absolute;
+
+  overflow: hidden;
+
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+
+  white-space: nowrap;
+
+  clip-path: inset(50%);
+
+  @if $focusable {
+    &:focus,
+    &:focus-visible {
+      position: static;
+
+      overflow: visible;
+
+      width: auto;
+      height: auto;
+      margin: 0;
+
+      white-space: normal;
+
+      clip-path: none;
+    }
+  }
+}
+
+/// Consistent, accessible focus indicator for interactive components.
+/// Only shown for keyboard navigation (`:focus-visible`).
+/// @param {String} $color [color(focus)]
+/// @param {Number} $offset [2px]
+/// @example scss
+///   .button { @include focus-ring; }
+@mixin focus-ring($color: fn.color(focus), $offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: $offset;
+  }
+}
+
+/// Generates a controlled set of utility classes: `.u-{name}-{key}`.
+/// Values come from an explicit map, so the generated set stays small and
+/// intentional. Declarations are `!important` by default because a utility
+/// must win over the component it adjusts.
+/// @param {String} $name - Class infix, e.g. `mt`.
+/// @param {String | List} $properties - One or several CSS properties.
+/// @param {Map} $values - Key => value.
+/// @param {Bool} $important [true]
+/// @example scss
+///   @include utilities(mt, margin-block-start, (2: spacing(2), 4: spacing(4)));
+///   // .u-mt-2 { margin-block-start: var(--spacing-2) !important; }
+///   // .u-mt-4 { margin-block-start: var(--spacing-4) !important; }
+@mixin utilities($name, $properties, $values, $important: true) {
+  @if meta.type-of($values) != "map" {
+    @error "utilities() expects a map of values, got `#{meta.inspect($values)}`.";
+  }
+
+  $flag: "";
+
+  @if $important {
+    $flag: " !important";
+  }
+
+  @each $key, $value in $values {
+    .u-#{$name}-#{$key} {
+      @each $property in $properties {
+        #{$property}: #{$value}#{$flag};
+      }
+    }
+  }
+}
