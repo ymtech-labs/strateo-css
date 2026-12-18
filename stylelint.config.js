@@ -49,10 +49,14 @@ export default {
     'selector-max-id': 0,
     'selector-max-compound-selectors': 3,
     'declaration-no-important': [true, { severity: 'warning' }],
+    // The Sass helper `color(background)` is mistaken for the deprecated CSS
+    // system color keyword `background` inside the native `color()` function.
+    'declaration-property-value-keyword-no-deprecated': null,
   },
   overrides: [
     {
-      files: ['src/scss/utilities/**/*.scss'],
+      // Utilities must win; the reset enforces `[hidden]` and reduced motion.
+      files: ['src/scss/utilities/**/*.scss', 'src/scss/generic/_reset.scss'],
       rules: { 'declaration-no-important': null },
     },
   ],

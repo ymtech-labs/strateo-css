@@ -26,5 +26,20 @@
 @layer generic, elements, objects, components, utilities;
 
 @layer generic {
+  @include meta.load-css("generic/box-sizing");
+  @include meta.load-css("generic/reset");
   @include meta.load-css("generic/custom-properties");
+}
+
+@layer elements {
+  @include meta.load-css("elements/typography");
+  @include meta.load-css("elements/links");
+  @include meta.load-css("elements/images");
+  @include meta.load-css("elements/forms");
+}
+
+@layer objects {
+  @include meta.load-css("objects/container");
+  @include meta.load-css("objects/stack");
+  @include meta.load-css("objects/grid");
 }
