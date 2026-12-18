@@ -39,6 +39,6 @@ features:
 3. **Sass pour mutualiser** : tokens, fonctions et mixins, vérifiés à la compilation.
 4. **Utilitaires avec parcimonie** : quelques classes `u-` pour les ajustements ponctuels.
 
-Le résultat : un CSS indépendant de tout framework JavaScript, au poids fixe et réglable avec les
-[imports à la carte](/guide/selective-imports). Pour la comparaison avec Tailwind CSS et quand choisir
-l'un ou l'autre, lisez la page [Philosophie](/guide/philosophy).
+Le résultat : un CSS indépendant de tout framework JavaScript, avec un socle léger que l'on réduit
+encore avec les [imports à la carte](/guide/selective-imports). Pour une comparaison objective avec Tailwind CSS, avec ses limites, et un tableau
+qui recommande l'un ou l'autre selon le projet, lisez la page [Philosophie](/guide/philosophy).

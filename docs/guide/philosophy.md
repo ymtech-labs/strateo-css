@@ -2,9 +2,11 @@
 
 > **BEM d'abord, ITCSS pour structurer, Sass pour mutualiser, utilitaires avec parcimonie.**
 
-Strateo CSS est un socle pour écrire son propre CSS proprement, pas une boîte de classes à assembler dans
-le HTML. Cette page explique ce choix et le compare à l'approche utility-first de
-[Tailwind CSS](https://tailwindcss.com/), une approche différente et tout aussi légitime.
+Strateo CSS est un socle pour écrire son propre CSS de façon structurée, pas une boîte de classes à
+assembler dans le HTML. Cette page présente ce choix et le compare à l'approche utility-first de
+[Tailwind CSS](https://tailwindcss.com/). Le but n'est pas de désigner un gagnant : chaque point donne
+les avantages **et** les limites des deux approches, et le [tableau final](#quel-outil-pour-quel-projet)
+recommande l'une ou l'autre selon le projet.
 
 ## Les quatre principes
 
@@ -17,31 +19,49 @@ le HTML. Cette page explique ce choix et le compare à l'approche utility-first 
 4. **Utilitaires avec parcimonie.** Quelques classes `u-` pour un ajustement ponctuel, jamais pour
    reconstruire un composant.
 
-## Deux approches
+## Vue d'ensemble
 
-|                        | Strateo CSS                                                                    | Tailwind CSS                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| Unité de travail       | Le composant BEM, écrit en SCSS                                                | La classe utilitaire, composée dans le HTML                                            |
-| Où vit le style        | Dans les feuilles de style                                                     | Dans les attributs `class` du balisage                                                 |
-| HTML                   | Sémantique et court : `class="card card--featured"`                            | Descriptif et long : une classe par déclaration                                        |
-| Poids du CSS           | Fixe, connu à l'avance, réglable par [imports à la carte](./selective-imports) | Généré à la demande en scannant les sources : seules les classes utilisées sont émises |
-| Design tokens          | Maps Sass, émises en custom properties                                         | Variables de thème (`@theme`), émises en custom properties                             |
-| Réutilisation          | Un composant = un nom de classe                                                | Un composant du framework JS, ou `@apply`                                              |
-| Outillage requis       | Un compilateur Sass                                                            | Le moteur Tailwind dans la chaîne de build                                             |
-| Courbe d'apprentissage | Connaître BEM, ITCSS et Sass                                                   | Connaître le vocabulaire des utilitaires                                               |
+|                  | Strateo CSS                                    | Tailwind CSS                                                              |
+| ---------------- | ---------------------------------------------- | ------------------------------------------------------------------------- |
+| Unité de travail | Le composant BEM, écrit en SCSS                | La classe utilitaire, composée dans le HTML                               |
+| Où vit le style  | Dans les feuilles de style                     | Dans les attributs `class` du balisage                                    |
+| Poids du CSS     | Socle fixe, puis grandit avec chaque composant | Généré à la demande, grandit avec le nombre d'utilitaires distincts       |
+| Design tokens    | Maps Sass, émises en custom properties         | Variables de thème (`@theme`), émises en custom properties                |
+| Réutilisation    | Un composant = un nom de classe                | Un composant du framework JS, ou `@apply`                                 |
+| Outillage requis | Un compilateur Sass                            | Le moteur Tailwind dans la chaîne de build                                |
+| Écosystème       | Personnel, à documenter et maintenir soi-même  | Très large : documentation, plugins, kits de composants, outils d'éditeur |
+| À apprendre      | BEM, ITCSS, Sass, et nommer les choses         | Le vocabulaire des utilitaires et des variantes (`hover:`, `md:`…)        |
 
-### Poids fixe ou généré à la demande
+## Les points de comparaison
 
-Tailwind analyse vos fichiers et ne génère que les classes que vous écrivez : le CSS final suit l'usage
-réel, et reste petit même sur de gros projets. En contrepartie, le CSS dépend du contenu des sources.
+### Poids du CSS
 
-Strateo CSS produit un CSS fixe : environ 20 Ko minifié pour tout le framework (4,5 Ko gzip), qui ne
-grandit pas avec le nombre de pages puisque les pages réutilisent les mêmes composants. Pour aller plus
-bas, on retire des fichiers avec les [imports à la carte](./selective-imports).
+**Strateo CSS.** Le socle complet pèse environ 20 Ko minifié, 4,5 Ko après gzip (mesuré sur la
+version 0.1). Ce n'est qu'un point de départ : **chaque composant ajouté par le projet ajoute son propre
+CSS**, donc le poids augmente avec la taille du design system. Plusieurs leviers limitent cette
+croissance :
 
-### HTML sémantique
+- la compression (gzip, brotli) est très efficace sur du CSS BEM, qui répète beaucoup les mêmes motifs ;
+- les objets (`o-stack`, `o-grid`, `o-container`) et les tokens évitent de réécrire la mise en page et les
+  valeurs dans chaque composant ;
+- les [imports à la carte](./selective-imports) et le découpage par page ne chargent que ce qui sert ;
+- un fichier CSS stable reste en cache entre les pages et les visites.
 
-Avec BEM, le HTML décrit **ce qu'est** un élément, la feuille de style décrit **à quoi il ressemble** :
+Aucun chiffre ne remplace une mesure sur le projet réel : l'ordre de grandeur dépend surtout de la
+discipline de l'équipe (réutiliser objets et tokens plutôt que dupliquer).
+
+**Tailwind CSS.** Le moteur analyse les sources et n'émet que les classes utilisées. Comme les mêmes
+utilitaires reviennent partout, **le CSS tend à plafonner** quand le projet grandit ; la documentation de
+Tailwind indique que la plupart des projets envoient moins de 10 Ko de CSS compressé. En contrepartie, le
+poids se déplace en partie dans le **HTML**, plus long, qui est souvent moins mis en cache que le CSS
+(mais se compresse bien lui aussi).
+
+**En résumé :** sur un gros design system, Tailwind produit généralement un CSS plus léger. Strateo CSS
+reste raisonnable si l'on mutualise, mais il faut le surveiller.
+
+### Où vit le style et lisibilité du HTML
+
+**Strateo CSS.** Le HTML décrit **ce qu'est** un élément, la feuille de style **à quoi il ressemble** :
 
 ```html
 <article class="card card--featured">
@@ -49,56 +69,76 @@ Avec BEM, le HTML décrit **ce qu'est** un élément, la feuille de style décri
 </article>
 ```
 
-Changer l'apparence de toutes les cartes se fait à un seul endroit, sans toucher au balisage. L'approche
-utility-first fait le choix inverse : le style est visible directement dans le HTML, ce qui évite de
-naviguer entre fichiers et de nommer les choses, et la réutilisation passe par les composants du
-framework JavaScript.
+Le DOM est lisible dans les outils de développement et le balisage reste stable quand le style change.
+Limites : il faut nommer chaque bloc et élément, naviguer entre le HTML et le SCSS, et du CSS mort peut
+s'accumuler si l'on supprime un composant sans supprimer ses styles.
 
-## « Avec React, un composant Tailwind se modifie aussi à un seul endroit »
+**Tailwind CSS.** Le style est visible là où il s'applique : pas de nom à inventer, pas de fichier à
+ouvrir, et supprimer un élément supprime son style, donc pas de CSS mort. Limites : les listes de
+classes deviennent longues, se relisent moins bien en revue de code et dans le DOM, et décrivent
+l'apparence plutôt que le rôle de l'élément.
 
-C'est vrai, et c'est l'argument le plus solide de l'approche utility-first. Dans une application React,
-Vue ou Svelte, le composant JavaScript isole déjà le balisage et ses classes : changer l'apparence de
-toutes les cartes d'un design system se fait dans `Card.tsx`, une seule fois. L'argument du « style à un
-seul endroit » ne départage donc pas les deux approches dans ce contexte.
+### « Avec React, un composant Tailwind se modifie aussi à un seul endroit »
 
-Les différences sont ailleurs :
+C'est vrai. Dans une application React, Vue ou Svelte, le composant JavaScript isole déjà le balisage et
+ses classes : changer toutes les cartes d'un design system se fait dans `Card.tsx`, une seule fois.
+L'argument du « style à un seul endroit » ne départage donc pas les deux approches dans ce contexte.
+
+Les différences qui restent :
 
 - **Indépendance vis-à-vis du framework.** Le même `.card` fonctionne avec React, Vue, Astro, Twig,
-  WordPress ou du HTML pur. Un design system écrit en composants React + Tailwind reste lié à React :
-  le réutiliser dans un site PHP ou un e-mail transactionnel demande de le réécrire.
-- **Séparation des rôles.** Le composant décrit la structure et le comportement, la feuille de style
-  décrit l'apparence. Un changement visuel produit un diff dans le SCSS, sans toucher à la logique, et
-  inversement.
-- **Variantes portées par le CSS.** Une variante est un modifier (`card--featured`) qui ajuste des
-  custom properties. Il n'y a pas de chaînes de classes conditionnelles à assembler en JavaScript
-  (`clsx`, `cva`), et une variante peut changer à l'exécution (thème, section) sans nouveau rendu.
-  Tailwind v4 expose lui aussi ses tokens en custom properties : la différence porte sur les variantes
-  de composant, pas sur les tokens.
-- **DOM lisible.** Dans les outils de développement, `card card--featured` dit ce qu'est l'élément ;
-  une liste d'une quinzaine d'utilitaires dit seulement à quoi il ressemble, et se compare moins bien
-  d'un élément à l'autre.
+  WordPress ou du HTML pur. Un design system en composants React + Tailwind reste lié à React. Les
+  classes Tailwind sont elles aussi portables, mais la réutilisation, elle, vit dans les composants JS.
+- **Séparation des rôles.** Avec Strateo CSS, un changement visuel produit un diff dans le SCSS sans
+  toucher à la logique. Avec Tailwind, structure et apparence évoluent dans le même fichier, ce que
+  beaucoup d'équipes considèrent justement comme un avantage (tout est au même endroit).
+- **Variantes.** Strateo CSS exprime une variante par un modifier qui ajuste des custom properties, sans
+  JavaScript. Avec Tailwind, les variantes passent souvent par des classes conditionnelles assemblées en
+  JavaScript (`clsx`, `cva`), outillage bien rodé mais supplémentaire. Tailwind v4 expose lui aussi ses
+  tokens en custom properties : la différence porte sur les variantes de composant, pas sur les tokens.
 
-En revanche, pour une application entièrement en React ou Vue, avec une équipe déjà à l'aise avec
-Tailwind et sans besoin de réutiliser les styles hors de ce framework, **Tailwind reste un très bon
-choix**. Strateo CSS ne cherche pas à le remplacer dans ce cas.
+### Tokens et thèmes
 
-## Quand choisir l'un ou l'autre ?
+Les deux approches émettent leurs tokens en custom properties, ce qui permet un thème à l'exécution
+(mode sombre, thème par section). Strateo CSS ajoute une vérification à la compilation : `token(radius,
+xxl)` fait échouer le build si le token n'existe pas. Tailwind offre l'équivalent côté éditeur
+(autocomplétion, avertissements de l'extension officielle) plutôt qu'à la compilation.
 
-**Strateo CSS convient bien quand :**
+### Outillage, écosystème et maintenance
 
-- le HTML vient d'un CMS, d'un back-end ou de templates où l'on veut des classes sémantiques et stables ;
-- l'équipe préfère séparer structure et présentation, et relire du CSS plutôt que des listes de classes ;
-- le projet doit rester compilable avec Sass seul, sans dépendre d'un moteur de génération ;
-- on veut un socle léger à adapter, avec ses propres composants.
+**Strateo CSS** ne demande qu'un compilateur Sass, sans moteur de génération dans la chaîne de build.
+En contrepartie, c'est un framework personnel : pas de communauté, pas de kits de composants tout
+faits, pas de plugin d'éditeur dédié. La documentation, les mises à jour et la formation des nouveaux
+arrivants reposent sur le projet lui-même.
 
-**Tailwind CSS convient bien quand :**
+**Tailwind CSS** dispose d'un écosystème très large et d'une documentation de référence, ce qui facilite
+le recrutement et l'intégration de nouveaux développeurs. En contrepartie, le projet dépend d'un outil
+tiers dont les versions majeures peuvent demander une migration.
 
-- l'interface est faite de composants JavaScript (React, Vue, Svelte…) qui portent déjà la réutilisation ;
-- on prototype vite et on veut itérer sur le style sans quitter le balisage ;
-- l'équipe connaît déjà son vocabulaire et veut un système de design très complet sans l'écrire.
+### Courbe d'apprentissage
 
-Les deux approches visent la même chose (un CSS cohérent, fondé sur des tokens, facile à maintenir) par
-des chemins différents.
+BEM et ITCSS demandent de la rigueur : bien découper les blocs, choisir la bonne couche, résister à la
+tentation d'un sélecteur trop spécifique. Les règles Stylelint du projet aident, mais ne remplacent pas
+la revue. Tailwind se prend en main vite pour qui connaît CSS, mais son vocabulaire et ses variantes
+représentent aussi un apprentissage, et un code Tailwind mal factorisé en composants devient vite
+répétitif.
+
+## Quel outil pour quel projet ?
+
+| Type de projet                                      | Recommandation               | Pourquoi                                                                                                                                            |
+| --------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site vitrine, landing page                          | Les deux conviennent         | Peu de composants : le poids n'est pas un enjeu. Choisir selon les habitudes de l'équipe.                                                           |
+| CMS ou templates serveur (WordPress, Twig, Blade…)  | **Strateo CSS**              | Pas de composants JS pour factoriser les classes : des classes sémantiques évitent de dupliquer de longues listes d'utilitaires dans les templates. |
+| HTML produit par des rédacteurs ou un éditeur riche | **Strateo CSS**              | Le style doit s'appliquer à un balisage simple que l'on ne contrôle pas classe par classe.                                                          |
+| Application SPA en React, Vue ou Svelte             | **Tailwind CSS**, en général | Les composants JS portent déjà la réutilisation, et l'écosystème (kits, `cva`) y est très mature.                                                   |
+| Design system partagé entre plusieurs frameworks    | **Strateo CSS**              | Un CSS indépendant de tout framework se réutilise tel quel en React, Vue, PHP ou HTML pur.                                                          |
+| Équipe déjà formée à Tailwind                       | **Tailwind CSS**             | Le coût du changement dépasse rarement le bénéfice, sauf besoin couvert par une autre ligne (CMS, multi-frameworks).                                |
+| Équipe à l'aise avec CSS, Sass et BEM               | **Strateo CSS**              | L'équipe exploite directement ses compétences, sans couche d'abstraction supplémentaire.                                                            |
+| Prototypage rapide, MVP                             | **Tailwind CSS**             | On itère sur le style sans quitter le balisage ni nommer les choses.                                                                                |
+| Projet long terme, plusieurs équipes                | Selon le contexte            | Strateo CSS si le design system doit survivre aux changements de framework ; Tailwind si l'enjeu principal est de recruter et d'intégrer vite.      |
+| Très grand design system, poids du CSS critique     | **Tailwind CSS**, en général | Son CSS plafonne, alors que celui de Strateo CSS grandit avec chaque composant.                                                                     |
+| E-mails HTML                                        | Aucun des deux tel quel      | Les clients mail gèrent mal les custom properties et les cascade layers : il faut un outil dédié qui inline le CSS.                                 |
+| Projet sans chaîne de build JavaScript              | **Strateo CSS**, de peu      | Un compilateur Sass suffit, voire le CSS compilé seul. Tailwind fonctionne aussi avec sa CLI autonome, en scannant les templates.                   |
 
 ## Les utilitaires dans Strateo CSS
 

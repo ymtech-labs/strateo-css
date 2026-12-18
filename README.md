@@ -29,7 +29,8 @@ Les deux approches visent un CSS cohérent, fondé sur des design tokens, mais p
 Tailwind compose l'interface dans le HTML avec des classes utilitaires, et génère à la demande les
 seules classes utilisées. Strateo CSS garde le HTML sémantique (`class="card card--featured"`) et
 place le style dans des composants BEM écrits en SCSS : le CSS est fixe et connu à l'avance, et l'on
-réduit son poids en ne chargeant que les couches ou composants utiles.
+réduit son poids en ne chargeant que les couches ou composants utiles. Limite assumée : ce CSS
+grandit avec chaque composant du projet, alors que celui de Tailwind tend à plafonner.
 
 Strateo CSS convient aux projets dont le HTML vient de templates, d'un CMS ou d'un back-end, et aux
 équipes qui préfèrent séparer structure et présentation. Tailwind convient aux interfaces faites de
