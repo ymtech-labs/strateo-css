@@ -25,10 +25,23 @@ export default {
     ],
     'scss/load-no-partial-leading-underscore': true,
     'scss/at-rule-no-unknown': true,
-    'scss/dollar-variable-pattern': [`^${KEBAB}$`, { ignore: 'local' }],
-    'scss/at-mixin-pattern': `^${KEBAB}$`,
-    'scss/at-function-pattern': `^${KEBAB}$`,
+    // A leading hyphen marks a module-private member (Sass module system).
+    'scss/dollar-variable-pattern': [`^-?${KEBAB}$`, { ignore: 'local' }],
+    'scss/at-mixin-pattern': `^-?${KEBAB}$`,
+    'scss/at-function-pattern': `^-?${KEBAB}$`,
+    // Blank `//` lines structure SassDoc and header blocks.
+    'scss/comment-no-empty': null,
+    // Grouping of related variables is left to the author.
+    'scss/dollar-variable-empty-line-before': null,
     'scss/percent-placeholder-pattern': `^${KEBAB}$`,
+    'at-rule-empty-line-before': [
+      'always',
+      {
+        except: ['blockless-after-same-name-blockless', 'first-nested'],
+        ignore: ['after-comment'],
+        ignoreAtRules: ['else'],
+      },
+    ],
     'max-nesting-depth': [
       3,
       { ignore: ['pseudo-classes'], ignoreAtRules: ['include', 'media', 'container', 'supports'] },

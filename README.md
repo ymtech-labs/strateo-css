@@ -571,6 +571,43 @@ legacy/          ancienne version du framework, migrée puis supprimée
 Les couches generic à utilities sont placées dans des cascade layers natives (`@layer`) dans l'ordre ITCSS.
 Le CSS écrit par un projet hors de toute layer passe donc toujours devant celui du framework.
 
+### Configurer les tokens
+
+Les maps de `settings/` sont fusionnées avec les valeurs par défaut : on ne surcharge que ce qui change.
+
+```scss
+@use 'strateo/settings' with (
+  $colors: (
+    primary: #0f766e,
+  ),
+  $colors-dark: (
+    primary: #5eead4,
+  ),
+  $spacing: (
+    24: 6rem,
+  ),
+  $enable-dark-theme: true
+);
+@use 'strateo/main';
+```
+
+Chaque token est émis en custom property sur `:root` (`--color-primary`, `--spacing-4`, `--radius-md`,
+`--font-size-lg`, `--z-modal`...). Les couleurs utilisent `light-dark()` : le thème suit le système,
+et `data-theme="light"` ou `data-theme="dark"` le force sur n'importe quel sous-arbre.
+
+### Outils Sass
+
+| Outil                                                     | Rôle                                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `rem(24px)`                                               | Conversion px vers rem                                                  |
+| `fluid(16px, 24px)`                                       | Taille fluide avec `clamp()` entre deux largeurs d'écran                |
+| `token(radius, md)`                                       | `var(--radius-md)`, avec erreur de compilation si le token n'existe pas |
+| `color(primary)`, `spacing(4)`, `z(modal)`                | Raccourcis de `token()`                                                 |
+| `media-up(md)`, `media-down(md)`, `media-between(sm, lg)` | Media queries mobile-first (syntaxe range)                              |
+| `container-up(md, name)`                                  | Container queries                                                       |
+| `visually-hidden`, `focus-ring`                           | Mixins d'accessibilité                                                  |
+| `utilities(mt, margin-block-start, $values)`              | Génération contrôlée de classes `u-*`                                   |
+
 ### Utilisation dans un projet
 
 Copier `src/scss/` dans le projet, surcharger les settings avec `@use ... with (...)`,

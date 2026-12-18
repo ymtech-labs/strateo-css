@@ -17,7 +17,14 @@
 // written by a consuming project outside of any layer always win over the
 // framework, which keeps overrides simple.
 
-// Partials are added layer by layer with `@use`; never `@import`.
-// =============================================================================
+// To configure the framework, load the settings with your values first:
+//   @use "strateo/settings" with ($colors: (primary: #0f766e));
+//   @use "strateo/main";
+
+@use "sass:meta";
 
 @layer generic, elements, objects, components, utilities;
+
+@layer generic {
+  @include meta.load-css("generic/custom-properties");
+}
