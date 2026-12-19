@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Header · Strateo fixtures</title>
+    <link rel="stylesheet" href="/strateo.css" />
+    <link rel="stylesheet" href="/fixtures.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner o-container">
+        <a class="header__brand" href="#top">Marque</a>
+        <nav class="navigation" aria-label="Principale">
+          <button class="navigation__toggle" type="button" popovertarget="main-nav">Menu</button>
+          <ul class="navigation__list" id="main-nav" popover role="list">
+            <li><a class="navigation__link" href="#top" aria-current="page">Accueil</a></li>
+            <li><a class="navigation__link" href="#products">Produits</a></li>
+            <li><a class="navigation__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions"><a class="button button--sm" href="#login">Connexion</a></div>
+      </div>
+    </header>
+    <main class="o-container o-stack o-stack--lg u-py-8">
+      <h1>Header et navigation</h1>
+      <nav class="navigation navigation--vertical" aria-label="Pied de page">
+        <ul class="navigation__list" role="list">
+          <li><a class="navigation__link" href="#legal">Mentions légales</a></li>
+          <li><a class="navigation__link" href="#privacy">Confidentialité</a></li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

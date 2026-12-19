@@ -2,3 +2,6 @@ dist
 pnpm-lock.yaml
 docs/.vitepress/cache
 docs/.vitepress/dist
+test-results
+playwright-report
+tests/visual/__screenshots__

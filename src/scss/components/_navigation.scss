@@ -48,11 +48,13 @@
     list-style: none;
   }
 
-  // Mobile panel. Author styles override the UA `display: none` of a closed
-  // popover from `md`, where the list is always shown inline.
+  // Mobile panel. Any author `display` overrides the UA `display: none` of a
+  // closed popover, so the closed state is restated here; from `md` the list
+  // is always shown inline.
   &__list[popover] {
     inset: 4.5rem spacing(4) auto;
 
+    display: none;
     flex-direction: column;
 
     inline-size: auto;
@@ -65,6 +67,10 @@
 
     background-color: color(background);
     box-shadow: token(shadow, lg);
+
+    &:popover-open {
+      display: flex;
+    }
 
     @include media-up(md) {
       position: static;

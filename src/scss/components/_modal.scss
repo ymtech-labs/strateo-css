@@ -1,19 +1,26 @@
 // =============================================================================
 // COMPONENTS / MODAL
-// Script-free modal built on <dialog> and the Popover API: opened and closed
-// by buttons, with Escape and backdrop click (light dismiss) built in.
+// Script-free modal built on <dialog>, opened and closed by buttons through
+// the Invoker Commands API (`commandfor` / `command`). `show-modal` makes the
+// rest of the page inert and keeps the focus inside the dialog; Escape closes
+// it natively and `closedby="any"` adds the backdrop click.
 //
-//   <button class="button" type="button" popovertarget="confirm">Supprimer</button>
+//   <button class="button" type="button" commandfor="confirm" command="show-modal">
+//     Supprimer
+//   </button>
 //
-//   <dialog class="modal" id="confirm" popover aria-labelledby="confirm-title">
+//   <dialog class="modal" id="confirm" closedby="any" aria-labelledby="confirm-title">
 //     <div class="modal__header">
 //       <h2 class="modal__title" id="confirm-title">Confirmer</h2>
-//       <button class="modal__close" type="button" popovertarget="confirm"
-//               popovertargetaction="hide" aria-label="Fermer">×</button>
+//       <button class="modal__close" type="button" commandfor="confirm"
+//               command="close" aria-label="Fermer">×</button>
 //     </div>
 //     <div class="modal__body">…</div>
 //     <div class="modal__footer">…</div>
 //   </dialog>
+//
+// The same block also styles a non-blocking panel opened with the Popover
+// API (`<dialog popover>` + `popovertarget`), which does not trap the focus.
 // =============================================================================
 
 @use "../settings" as s;
@@ -47,7 +54,9 @@
     background-color: oklch(0% 0 0deg / 50%);
   }
 
-  &:popover-open {
+  // `[open]`: modal dialog (`command="show-modal"` or `showModal()`).
+  &:popover-open,
+  &[open] {
     translate: 0 0;
     opacity: 1;
 

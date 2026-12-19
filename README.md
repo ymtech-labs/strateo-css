@@ -560,12 +560,15 @@ Cette hiérarchie constitue la règle architecturale fondamentale de Strateo CSS
 | [Stylelint](https://stylelint.io/) 18 + `stylelint-config-standard-scss` | Règles SCSS, nommage BEM via `selector-class-pattern` |
 | `stylelint-config-clean-order`                                           | Ordre cohérent des propriétés                         |
 | [Prettier](https://prettier.io/) 3                                       | Formatage                                             |
+| [Playwright](https://playwright.dev/) + `@axe-core/playwright`           | Tests d'accessibilité (WCAG 2.2 AA) et visuels        |
 
 ```sh
 pnpm install
 pnpm dev      # watch src/scss/main.scss -> dist/strateo.css
 pnpm build    # dist/strateo.css (+ source map) et dist/strateo.min.css
 pnpm lint     # stylelint + prettier --check
+pnpm test:a11y    # accessibilité : axe-core (WCAG 2.2 AA) et clavier
+pnpm test:visual  # régression visuelle, dans l'image Docker de Playwright
 pnpm docs:dev # site de documentation en local (VitePress)
 ```
 

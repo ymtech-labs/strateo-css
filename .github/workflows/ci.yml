@@ -21,7 +21,13 @@ jobs:
   ci:
     name: ci
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    # Official Playwright image: same browsers and fonts as `pnpm test:visual`,
+    # so screenshots match the committed references pixel for pixel. Keep the
+    # tag in sync with the exact @playwright/test version of package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v7
 
@@ -39,6 +45,21 @@ jobs:
 
       - name: Build framework
         run: pnpm build
+
+      - name: Accessibility and visual regression tests (Playwright)
+        run: pnpm test
+        env:
+          VISUAL_REGRESSION: '1'
+
+      - name: Upload Playwright report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
 
       - name: Build documentation
         run: pnpm docs:build

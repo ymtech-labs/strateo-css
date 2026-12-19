@@ -30,6 +30,53 @@ Stylelint refuse toute classe qui ne suit pas `block__element--modifier`, avec u
 (objets) ou `u-` (utilitaires). Une faute de nommage échoue donc dès `pnpm lint`.
 :::
 
+## Tests
+
+Les tests tournent avec [Playwright](https://playwright.dev/) sur des pages dédiées, une par
+composant, dans `tests/fixtures/`. Le CSS est compilé depuis `src/scss` au lancement : pas besoin de
+`pnpm build` avant.
+
+| Commande                  | Effet                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| `pnpm test:a11y`          | Audit axe-core (WCAG 2.2 AA) et comportements clavier, en thème clair et sombre |
+| `pnpm test:visual`        | Compare des captures des composants aux références, dans Docker                 |
+| `pnpm test:visual:update` | Régénère les références après une modification visuelle voulue                  |
+| `pnpm test`               | Lance toutes les suites (c'est ce que fait la CI)                               |
+| `pnpm test:report`        | Ouvre le rapport HTML du dernier lancement (captures, différences, traces)      |
+
+La première fois, installez Chromium pour Playwright : `pnpm exec playwright install chromium`.
+
+### Accessibilité
+
+`tests/a11y/` vérifie, sur desktop et mobile :
+
+- l'audit **axe-core** aux niveaux WCAG 2.0, 2.1 et 2.2 A et AA (contrastes compris), en clair et en
+  sombre, y compris la modale ouverte et le menu mobile ouvert ;
+- un **focus visible** sur chaque élément atteint avec Tab : contour d'au moins 2px, contrasté à 3:1
+  avec le fond ;
+- la **modale** : focus déplacé dans la fenêtre, page inerte, fermeture par Échap, par le bouton et
+  par un clic sur l'arrière-plan, focus rendu au déclencheur ;
+- le **menu mobile** : ouverture au clavier, liens atteignables, fermeture par Échap ;
+- les **formulaires** : chaque champ a un nom accessible, l'aide et l'erreur sont annoncées.
+
+### Régression visuelle
+
+`tests/visual/` capture chaque composant (modifiers principaux, thèmes clair et sombre, desktop
+1280px et mobile 390px) ainsi que quelques états : focus clavier, modale ouverte, menu mobile ouvert.
+Les références sont dans `tests/visual/__screenshots__/` et la comparaison se fait au pixel près.
+
+Le rendu des polices varie d'un système à l'autre : les captures sont donc toujours produites et
+comparées dans l'image Docker officielle de Playwright, la même que la CI. `pnpm test:visual` la
+lance pour vous (Docker requis) ; hors Docker et hors CI, la suite visuelle est ignorée.
+
+::: tip Après une modification visuelle voulue
+Lancez `pnpm test:visual:update`, vérifiez les images modifiées dans le diff, puis commitez-les avec
+le changement de SCSS. En cas d'échec en CI, le rapport Playwright (captures attendue, obtenue et
+différence) est disponible dans les artefacts du job.
+:::
+
+Les options de Playwright passent après la commande : `pnpm test:visual --grep modal`.
+
 ## Documentation
 
 | Commande            | Effet                                                                      |

@@ -50,6 +50,11 @@ $-text-fields: 'input:not([type="checkbox"], [type="radio"], [type="range"], [ty
   }
 }
 
+:where(input:is([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) {
+  // Same ring as the other interactive elements instead of the thin UA one.
+  @include focus-ring;
+}
+
 :where(textarea) {
   resize: vertical;
 
