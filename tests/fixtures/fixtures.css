@@ -1,0 +1,11 @@
+/* Test-page scaffolding only: never shipped with the framework. */
+.fixture-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  align-items: center;
+}
+
+.fixture-narrow {
+  max-inline-size: 40rem;
+}

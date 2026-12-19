@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accordion · Strateo fixtures</title>
+    <link rel="stylesheet" href="/strateo.css" />
+    <link rel="stylesheet" href="/fixtures.css" />
+  </head>
+  <body>
+    <main class="o-container o-stack o-stack--lg u-py-8">
+      <h1>Accordion</h1>
+      <div class="accordion">
+        <details class="accordion__item" name="faq" open>
+          <summary class="accordion__summary">Faut-il du JavaScript ?</summary>
+          <div class="accordion__content">Non : le composant repose sur details et summary.</div>
+        </details>
+        <details class="accordion__item" name="faq">
+          <summary class="accordion__summary">Est-il accessible au clavier ?</summary>
+          <div class="accordion__content">Oui, Entrée et Espace ouvrent chaque élément.</div>
+        </details>
+        <details class="accordion__item" name="faq">
+          <summary class="accordion__summary">Peut-on ouvrir plusieurs éléments ?</summary>
+          <div class="accordion__content">Oui, en retirant l'attribut name partagé.</div>
+        </details>
+      </div>
+    </main>
+  </body>
+</html>

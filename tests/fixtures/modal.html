@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modal · Strateo fixtures</title>
+    <link rel="stylesheet" href="/strateo.css" />
+    <link rel="stylesheet" href="/fixtures.css" />
+  </head>
+  <body>
+    <main class="o-container o-stack o-stack--lg u-py-8">
+      <h1>Modal</h1>
+      <p class="fixture-row">
+        <button class="button" type="button" commandfor="confirm" command="show-modal">
+          Supprimer le projet
+        </button>
+        <button class="button button--outline" type="button" popovertarget="details">
+          Voir les détails
+        </button>
+        <a href="#after">Lien après les déclencheurs</a>
+      </p>
+    </main>
+
+    <dialog class="modal" id="confirm" closedby="any" aria-labelledby="confirm-title">
+      <div class="modal__header">
+        <h2 class="modal__title" id="confirm-title">Confirmer la suppression</h2>
+        <button
+          class="modal__close"
+          type="button"
+          commandfor="confirm"
+          command="close"
+          aria-label="Fermer"
+        >
+          ×
+        </button>
+      </div>
+      <div class="modal__body">Cette action est définitive.</div>
+      <div class="modal__footer">
+        <button class="button button--ghost" type="button" commandfor="confirm" command="close">
+          Annuler
+        </button>
+        <button class="button button--danger" type="button">Supprimer</button>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="details" popover aria-labelledby="details-title">
+      <div class="modal__header">
+        <h2 class="modal__title" id="details-title">Détails</h2>
+        <button
+          class="modal__close"
+          type="button"
+          popovertarget="details"
+          popovertargetaction="hide"
+          aria-label="Fermer"
+        >
+          ×
+        </button>
+      </div>
+      <div class="modal__body">Panneau non bloquant, ouvert avec l'API Popover.</div>
+    </dialog>
+  </body>
+</html>
