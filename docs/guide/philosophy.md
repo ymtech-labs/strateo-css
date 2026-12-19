@@ -174,3 +174,6 @@ breakpoint (`hover:`, `md:`…) : seuls deux helpers de visibilité dépendent d
 Le nom vient de _strate_, une couche. Il rappelle l'empilement des couches ITCSS et des cascade layers
 natives sur lesquelles repose le framework. Le suffixe _-eo_ en fait un nom court et facile à retenir.
 :::
+
+Pour la suite envisagée, au-delà du framework actuel, voir la [feuille de route](/roadmap) : une vision
+indicative, sans engagement.

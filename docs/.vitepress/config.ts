@@ -2,14 +2,15 @@ import { defineConfig } from 'vitepress';
 import { demoFence } from './markdown/demo-fence';
 
 const REPOSITORY = 'https://github.com/ymtech-labs/strateo-css';
+// Sub-path when served from a project page (e.g. `/strateo-css/`).
+const BASE = process.env.DOCS_BASE ?? '/';
 
 export default defineConfig({
   lang: 'fr-FR',
   title: 'Strateo CSS',
   description:
     'Framework Sass léger : ITCSS, composants BEM, design tokens et quelques utilitaires.',
-  // Sub-path when served from a project page (e.g. `/strateo-css/`).
-  base: process.env.DOCS_BASE ?? '/',
+  base: BASE,
   cleanUrls: true,
   lastUpdated: true,
 
@@ -67,6 +68,12 @@ export default defineConfig({
         ],
       },
     ],
+
+    // Shown on the home page only. The roadmap stays out of the nav and sidebar on purpose:
+    // it is an indicative vision, not part of the framework documentation.
+    footer: {
+      message: `<a href="${BASE}roadmap">Feuille de route</a> (vision indicative)`,
+    },
 
     socialLinks: [{ icon: 'github', link: REPOSITORY }],
 
