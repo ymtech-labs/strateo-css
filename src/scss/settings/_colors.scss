@@ -26,6 +26,7 @@ $-default-colors: (
   "focus": oklch(60% 0.15 255deg),
   "success": oklch(52% 0.13 150deg),
   "warning": oklch(68% 0.15 75deg),
+  "warning-contrast": oklch(22% 0.01 255deg),
   "danger": oklch(53% 0.19 27deg),
   "info": oklch(55% 0.12 230deg),
 );
@@ -44,6 +45,7 @@ $-default-colors-dark: (
   "focus": oklch(75% 0.12 255deg),
   "success": oklch(72% 0.14 150deg),
   "warning": oklch(80% 0.14 75deg),
+  "warning-contrast": oklch(18% 0.01 255deg),
   "danger": oklch(70% 0.16 27deg),
   "info": oklch(74% 0.11 230deg),
 );
